@@ -138,11 +138,89 @@ const DICT={
  stCloseAsk:{zh:"结束后不能再扫码，未盘的资产会留在“未盘”列表里。确定结束？",en:"Scanning stops once closed. Uncounted assets stay in the list. Close now?",th:"ปิดแล้วจะสแกนไม่ได้ รายการที่ยังไม่นับจะยังอยู่ ปิดเลยไหม?"}, stDelAsk:{zh:"删除后盘点记录无法恢复。确定删除？",en:"This stocktake will be deleted for good. Delete?",th:"ลบแล้วกู้คืนไม่ได้ ลบเลยไหม?"},
  stErrLoad:{zh:"暂时读不到盘点数据，系统会自动重试。如果一直这样，请刷新页面或联系超级管理员。",en:"Can’t load stocktakes right now. Retrying automatically. If this persists, refresh the page or contact the super admin.",th:"โหลดข้อมูลตรวจนับไม่ได้ กำลังลองใหม่อัตโนมัติ หากยังเป็นอยู่ให้รีเฟรชหรือติดต่อผู้ดูแล"},
  stOk:{zh:"已盘点",en:"Counted",th:"นับแล้ว"}, stAgain:{zh:"这件已经盘过了",en:"Already counted",th:"นับไปแล้ว"}, stOut:{zh:"不在本次范围，已记入“范围外”",en:"Out of scope, logged",th:"นอกขอบเขต บันทึกแล้ว"}, stBy:{zh:"盘点人",en:"Counted by",th:"ผู้นับ"}, stAt:{zh:"盘点时间",en:"Counted at",th:"เวลาที่นับ"}, stResult:{zh:"盘点结果",en:"Result",th:"ผลการนับ"},
+/* 月度点检 */
+ inspect:{zh:"点检",en:"Inspection",th:"ตรวจสอบ"},
+ inOverview:{zh:"概览",en:"Overview",th:"ภาพรวม"},
+ inEntry:{zh:"填写点检",en:"Fill in",th:"กรอกผลตรวจ"},
+ inReport:{zh:"报表",en:"Report",th:"รายงาน"},
+ inMonth:{zh:"月份",en:"Month",th:"เดือน"},
+ inItems:{zh:"检查项",en:"Items",th:"รายการ"},
+ inPass:{zh:"合格",en:"Pass",th:"ผ่าน"},
+ inFail:{zh:"不合格",en:"Fail",th:"ไม่ผ่าน"},
+ inNA:{zh:"未检查",en:"Not checked",th:"ยังไม่ตรวจ"},
+ inScore:{zh:"加权合格率",en:"Weighted score",th:"คะแนนถ่วงน้ำหนัก"},
+ inPhotos:{zh:"照片",en:"Photos",th:"รูป"},
+ inProgress:{zh:"已填",en:"Filled",th:"กรอกแล้ว"},
+ v_pass:{zh:"合格",en:"Pass",th:"ผ่าน"},
+ v_fail:{zh:"不合格",en:"Fail",th:"ไม่ผ่าน"},
+ v_na:{zh:"未检查",en:"N/A",th:"ไม่ได้ตรวจ"},
+ inAll:{zh:"全部项目",en:"All items",th:"ทุกรายการ"},
+ inTodo:{zh:"还没填",en:"Not filled",th:"ยังไม่กรอก"},
+ inIssues:{zh:"未闭环异常",en:"Open issues",th:"ปัญหาที่ยังไม่ปิด"},
+ inIssuesNone:{zh:"没有未闭环的异常项。",en:"No open issues.",th:"ไม่มีปัญหาค้าง"},
+ inDaysOpen:{zh:"已挂 {n} 天",en:"{n} days open",th:"ค้าง {n} วัน"},
+ inFrom:{zh:"来自 {m}",en:"from {m}",th:"จาก {m}"},
+ inOverdue:{zh:"已逾期",en:"Overdue",th:"เลยกำหนด"},
+ inKey:{zh:"重点",en:"Key",th:"สำคัญ"},
+ inNight:{zh:"需夜间检查",en:"Night check",th:"ต้องตรวจกลางคืน"},
+ inOutdoor:{zh:"户外",en:"Outdoor",th:"กลางแจ้ง"},
+ inHeader:{zh:"表头信息",en:"Header",th:"ข้อมูลหัวตาราง"},
+ inDate:{zh:"巡检日期",en:"Date",th:"วันที่ตรวจ"},
+ inInspector:{zh:"巡检人",en:"Inspector",th:"ผู้ตรวจ"},
+ inSign:{zh:"签名",en:"Signature",th:"ลายเซ็น"},
+ inHeaderHint:{zh:"第一次勾选结果时会自动带出日期和巡检人（当前登录账号），可手动修改。",en:"Date and inspector (the signed-in account) are filled in on the first result; you can edit them.",th:"วันที่และผู้ตรวจ (บัญชีที่เข้าสู่ระบบ) จะถูกกรอกเมื่อบันทึกผลครั้งแรก และแก้ไขได้"},
+ fxDesc:{zh:"问题描述",en:"Issue",th:"รายละเอียดปัญหา"},
+ fxOwner:{zh:"整改责任人",en:"Owner",th:"ผู้รับผิดชอบ"},
+ fxDue:{zh:"整改期限",en:"Due",th:"กำหนดเสร็จ"},
+ fx_open:{zh:"待整改",en:"Open",th:"รอแก้ไข"},
+ fx_doing:{zh:"整改中",en:"In progress",th:"กำลังแก้ไข"},
+ fx_closed:{zh:"已关闭",en:"Closed",th:"ปิดแล้ว"},
+ inNaReason:{zh:"未检查原因（必填）",en:"Reason not checked (required)",th:"เหตุผลที่ไม่ได้ตรวจ (จำเป็น)"},
+ inExpiry:{zh:"最早到期日",en:"Earliest expiry",th:"วันหมดอายุที่ใกล้ที่สุด"},
+ inChill:{zh:"冷藏温度 ℃",en:"Chilled °C",th:"อุณหภูมิแช่เย็น °C"},
+ inFreeze:{zh:"冷冻温度 ℃",en:"Frozen °C",th:"อุณหภูมิแช่แข็ง °C"},
+ inTime:{zh:"拍摄时段",en:"Time of day",th:"ช่วงเวลา"},
+ inDay:{zh:"白天",en:"Day",th:"กลางวัน"},
+ inNightT:{zh:"夜间",en:"Night",th:"กลางคืน"},
+ inWeather:{zh:"天气",en:"Weather",th:"สภาพอากาศ"},
+ wClear:{zh:"晴",en:"Clear",th:"แจ่มใส"},
+ wCloud:{zh:"阴",en:"Overcast",th:"มีเมฆมาก"},
+ wRain:{zh:"雨",en:"Rain",th:"ฝนตก"},
+ inPhShort:{zh:"通常拍 {n} 张，现有 {c} 张",en:"Usually {n} photos; {c} so far",th:"ปกติ {n} รูป ขณะนี้ {c} รูป"},
+ inPhNone:{zh:"尚无照片",en:"No photos yet",th:"ยังไม่มีรูป"},
+ inPhExpect:{zh:"通常拍 {n} 张",en:"usually {n}",th:"ปกติ {n} รูป"},
+ inPhFull:{zh:"已满 5 张",en:"5 of 5",th:"ครบ 5 รูปแล้ว"},
+ inPhOver:{zh:"每个点位最多 5 张，多出的 {n} 张未加入",en:"Up to 5 photos per point; {n} extra not added",th:"สูงสุด 5 รูปต่อจุด ไม่ได้เพิ่ม {n} รูปที่เกิน"},
+ inDelPhoto:{zh:"删除这张照片？",en:"Delete this photo?",th:"ลบรูปนี้?"},
+ inUpFail:{zh:"照片上传失败",en:"Photo upload failed",th:"อัปโหลดรูปไม่สำเร็จ"},
+ inSaveFail:{zh:"保存失败",en:"Save failed",th:"บันทึกไม่สำเร็จ"},
+ inSummary:{zh:"巡检总结",en:"Summary",th:"สรุปผล"},
+ inAutoSum:{zh:"按结果自动生成",en:"Generate from results",th:"สร้างจากผลตรวจ"},
+ inRptSub:{zh:"按当前语言输出，可直接打印或存为 PDF；导出 Excel 包含本月三张表的全部结果。",en:"Output follows the current language. Print or save as PDF; Excel export has all three checklists for the month.",th:"แสดงตามภาษาปัจจุบัน พิมพ์หรือบันทึก PDF ได้ ส่งออก Excel มีผลทั้งสามตารางของเดือนนี้"},
+ inRptPhotos:{zh:"附照片缩略图",en:"Include photo thumbnails",th:"แนบรูปย่อ"},
+ inPrint:{zh:"打印 / 存为 PDF",en:"Print / Save PDF",th:"พิมพ์ / บันทึก PDF"},
+ inCNo:{zh:"序号",en:"No.",th:"ลำดับ"},
+ inCArea:{zh:"区域",en:"Area",th:"พื้นที่"},
+ inCItem:{zh:"检查项目",en:"Item",th:"รายการตรวจ"},
+ inCMethod:{zh:"检查方式",en:"Method",th:"วิธีการตรวจ"},
+ inCStd:{zh:"检查标准",en:"Standard",th:"มาตรฐาน"},
+ inCYes:{zh:"是",en:"Yes",th:"ใช่"},
+ inCNo2:{zh:"否",en:"No",th:"ไม่"},
+ inCRemark:{zh:"备注 / 整改",en:"Remark / Action",th:"หมายเหตุ / การแก้ไข"},
+ inCorr:{zh:"整改措施",en:"Corrective actions",th:"มาตรการแก้ไข"},
+ inNone:{zh:"无",en:"None",th:"ไม่มี"},
+ inSignR:{zh:"巡检人签名",en:"Inspector",th:"ลายเซ็นผู้ตรวจ"},
+ inHistory:{zh:"各月记录",en:"Monthly records",th:"บันทึกรายเดือน"},
+ inErrLoad:{zh:"暂时读不到点检数据，系统会自动重试。如果一直这样，请刷新页面或联系超级管理员。",en:"Can’t load inspections right now. Retrying automatically. If this persists, refresh or contact the super admin.",th:"โหลดข้อมูลการตรวจไม่ได้ กำลังลองใหม่อัตโนมัติ"},
+ inEmpty:{zh:"本月还没有记录。到「填写点检」逐项拍照、勾选结果即可。",en:"Nothing recorded this month yet. Open ‘Fill in’ to add photos and results.",th:"เดือนนี้ยังไม่มีข้อมูล ไปที่ ‘กรอกผลตรวจ’ เพื่อถ่ายรูปและบันทึกผล"},
 };
 const STLABEL={"在用":{en:"In use",th:"ใช้งาน"},"闲置":{en:"Idle",th:"ว่าง"},"维修":{en:"Repair",th:"ซ่อม"},"报废":{en:"Scrapped",th:"ยกเลิก"},"已出售":{en:"Sold",th:"ขายแล้ว"},"丢失":{en:"Lost",th:"สูญหาย"},"退回":{en:"Returned",th:"คืน"},"编辑":{en:"Edit",th:"แก้ไข"},"照片":{en:"Photo",th:"รูปภาพ"},"划拨":{en:"Transfer",th:"โอน"},"新增":{en:"Added",th:"เพิ่ม"},"恢复":{en:"Restored",th:"กู้คืน"}}
 const HX={"添加照片":{en:"Photo added",th:"เพิ่มรูปภาพ"},"删除照片":{en:"Photo deleted",th:"ลบรูปภาพ"},"恢复为在用":{en:"Restored to in use",th:"กู้คืนเป็นใช้งาน"},"手动新增资产":{en:"Asset added manually",th:"เพิ่มทรัพย์สินด้วยตนเอง"},"批量导入":{en:"Imported from file",th:"นำเข้าจากไฟล์"},"导入时标记为已报废":{en:"Marked scrapped at import",th:"ระบุว่ายกเลิกตั้งแต่นำเข้า"}};
 const HF={"序列号":"sn","公贝编号":"gb","旧资产编号":"old","资产分类":"cat","资本化日期":"cap","原值":"val","净值":"net","使用人":"user","管理人":"mgr","存放位置":"loc","备注":"note"};;
 const CATLABEL={"电子设备":{en:"Electronics",th:"อิเล็กทรอนิกส์"},"办公设备":{en:"Office furniture",th:"เฟอร์นิเจอร์"},"工器具":{en:"Tools",th:"เครื่องมือ"},"房屋及建筑物":{en:"Buildings",th:"อาคาร"},"运输工具":{en:"Vehicles",th:"ยานพาหนะ"},"机器设备":{en:"Machinery",th:"เครื่องจักร"}};
+
+/* 月度点检清单（办公楼 / 食堂 / 厂区），来自原“月度点检系统” */
+const CHECKLIST=[{"id":"OFFICE","name":{"zh":"办公楼","en":"Office Building","th":"อาคารสำนักงาน"},"title":{"zh":"办公楼月度点检表","en":"Office Building Monthly Inspection Checklist","th":"รายการตรวจสอบอาคารสำนักงานประจำเดือน"},"items":[{"area":{"zh":"主楼梯","en":"Main Staircase","th":"บันไดหลัก"},"item":{"zh":"正门","en":"Main Entrance / Front Door","th":"ประตูทางเข้าหลัก"},"method":{"zh":"目视+操作测试","en":"Visual Inspection + Functional Test","th":"ตรวจสอบด้วยสายตา + ทดสอบการใช้งาน"},"std":{"zh":"开关功能正常、玻璃无损坏，无明显污渍","en":"Door opens/closes normally; glass intact; no visible stains or damage","th":"ประตูเปิด-ปิดได้ตามปกติ กระจกไม่มีรอยแตกหรือเสียหาย ไม่มีคราบสกปรกชัดเจน"},"weight":1,"expect":2,"no":1,"id":"OFFICE-01","night":false,"outdoor":false,"extra":null},{"area":{"zh":"主楼梯","en":"Main Staircase","th":"บันไดหลัก"},"item":{"zh":"门厅","en":"Lobby / Entrance Hall","th":"ล็อบบี้ / ทางเข้า"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"物品摆放有序，地面无明显污渍、破损","en":"Items arranged in an orderly manner; floor free of visible stains and damage","th":"สิ่งของจัดเรียงเป็นระเบียบ พื้นไม่มีคราบสกปรกหรือความเสียหายชัดเจน"},"weight":1,"expect":3,"no":2,"id":"OFFICE-02","night":false,"outdoor":false,"extra":null},{"area":{"zh":"主楼梯","en":"Main Staircase","th":"บันไดหลัก"},"item":{"zh":"地面、墙面及窗户（玻璃）","en":"Floor, Walls & Windows (Glass)","th":"พื้น ผนัง และหน้าต่าง (กระจก)"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"1. 墙面、地面完整无破损、无明显污渍\n2. 窗户完整、无明显污渍","en":"1. Walls and floor intact; no damage or visible stains\n2. Windows intact; no visible stains","th":"1. ผนังและพื้นสมบูรณ์ ไม่มีรอยแตกหรือคราบสกปรกชัดเจน\n2. หน้าต่างสมบูรณ์ ไม่มีคราบสกปรกชัดเจน"},"weight":1,"expect":4,"no":3,"id":"OFFICE-03","night":false,"outdoor":false,"extra":null},{"area":{"zh":"主楼梯","en":"Main Staircase","th":"บันไดหลัก"},"item":{"zh":"灯具及安全设施","en":"Lighting & Safety Facilities","th":"อุปกรณ์ให้แสงสว่างและสิ่งอำนวยความปลอดภัย"},"method":{"zh":"目视+操作测试","en":"Visual Inspection + Functional Test","th":"ตรวจสอบด้วยสายตา + ทดสอบการใช้งาน"},"std":{"zh":"照明、应急照明等正常使用","en":"General lighting and emergency lighting functioning normally","th":"ไฟทั่วไปและไฟฉุกเฉินทำงานได้ตามปกติ"},"weight":3,"expect":2,"night":true,"no":4,"id":"OFFICE-04","outdoor":false,"extra":null},{"area":{"zh":"主楼梯","en":"Main Staircase","th":"บันไดหลัก"},"item":{"zh":"楼梯","en":"Staircase","th":"บันได"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"楼梯主体无损坏","en":"Staircase structure intact; no damage","th":"โครงสร้างบันไดสมบูรณ์ ไม่มีความเสียหาย"},"weight":3,"expect":3,"no":5,"id":"OFFICE-05","night":false,"outdoor":false,"extra":null},{"area":{"zh":"前台及公共区域","en":"Reception & Common Areas","th":"พื้นที่แผนกต้อนรับและส่วนกลาง"},"item":{"zh":"电动门","en":"Automatic Door","th":"ประตูอัตโนมัติ"},"method":{"zh":"目视+操作测试","en":"Visual Inspection + Functional Test","th":"ตรวจสอบด้วยสายตา + ทดสอบการใช้งาน"},"std":{"zh":"正常感应开关，无功能性问题","en":"Auto-sensing and switching function normal; no functional defects","th":"ระบบเซ็นเซอร์และการเปิด-ปิดทำงานปกติ ไม่มีข้อบกพร่องด้านการใช้งาน"},"weight":1,"expect":2,"no":6,"id":"OFFICE-06","night":false,"outdoor":false,"extra":null},{"area":{"zh":"前台及公共区域","en":"Reception & Common Areas","th":"พื้นที่แผนกต้อนรับและส่วนกลาง"},"item":{"zh":"前台","en":"Reception Desk","th":"โต๊ะแผนกต้อนรับ"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"1. 卫生合格，无明显污渍\n2. 物品收纳合理，无乱摆乱放","en":"1. Hygienic condition acceptable; no visible stains\n2. Items stored properly; no disorderly placement","th":"1. สุขอนามัยผ่านเกณฑ์ ไม่มีคราบสกปรกชัดเจน\n2. สิ่งของจัดเก็บอย่างเป็นระเบียบ ไม่มีการวางสิ่งของระเกะระกะ"},"weight":1,"expect":2,"no":7,"id":"OFFICE-07","night":false,"outdoor":false,"extra":null},{"area":{"zh":"前台及公共区域","en":"Reception & Common Areas","th":"พื้นที่แผนกต้อนรับและส่วนกลาง"},"item":{"zh":"空调","en":"Air Conditioning Unit","th":"เครื่องปรับอากาศ"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"可正常使用","en":"Unit operational; functioning normally","th":"เครื่องใช้งานได้ตามปกติ"},"weight":1,"expect":1,"no":8,"id":"OFFICE-08","night":false,"outdoor":false,"extra":null},{"area":{"zh":"前台及公共区域","en":"Reception & Common Areas","th":"พื้นที่แผนกต้อนรับและส่วนกลาง"},"item":{"zh":"公区家具","en":"Common Area Furniture","th":"เฟอร์นิเจอร์พื้นที่ส่วนกลาง"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"无破损、污渍、无法使用情况","en":"No damage, stains, or items rendered unusable","th":"ไม่มีรอยแตกหัก คราบสกปรก หรือสิ่งของที่ไม่สามารถใช้งานได้"},"weight":1,"expect":3,"no":9,"id":"OFFICE-09","night":false,"outdoor":false,"extra":null},{"area":{"zh":"前台及公共区域","en":"Reception & Common Areas","th":"พื้นที่แผนกต้อนรับและส่วนกลาง"},"item":{"zh":"地面、墙面及窗户（玻璃）","en":"Floor, Walls & Windows (Glass)","th":"พื้น ผนัง และหน้าต่าง (กระจก)"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"1. 墙面、地面完整无破损、无明显污渍\n2. 窗户完整、无明显污渍","en":"1. Walls and floor intact; no damage or visible stains\n2. Windows intact; no visible stains","th":"1. ผนังและพื้นสมบูรณ์ ไม่มีรอยแตกหรือคราบสกปรกชัดเจน\n2. หน้าต่างสมบูรณ์ ไม่มีคราบสกปรกชัดเจน"},"weight":1,"expect":4,"no":10,"id":"OFFICE-10","night":false,"outdoor":false,"extra":null},{"area":{"zh":"前台及公共区域","en":"Reception & Common Areas","th":"พื้นที่แผนกต้อนรับและส่วนกลาง"},"item":{"zh":"灯光","en":"Lighting","th":"ระบบแสงสว่าง"},"method":{"zh":"目视+操作测试","en":"Visual Inspection + Functional Test","th":"ตรวจสอบด้วยสายตา + ทดสอบการใช้งาน"},"std":{"zh":"可正常使用、无损坏","en":"Functioning normally; no damage","th":"ทำงานได้ตามปกติ ไม่มีความเสียหาย"},"weight":1,"expect":2,"no":11,"id":"OFFICE-11","night":false,"outdoor":false,"extra":null},{"area":{"zh":"卫生间","en":"Restroom / Toilet","th":"ห้องน้ำ"},"item":{"zh":"洁具","en":"Sanitary Fixtures","th":"สุขภัณฑ์"},"method":{"zh":"目视+操作测试","en":"Visual Inspection + Functional Test","th":"ตรวจสอบด้วยสายตา + ทดสอบการใช้งาน"},"std":{"zh":"1. 可正常使用无损坏\n2. 无明显污渍","en":"1. Functioning normally; no damage\n2. No visible stains","th":"1. ใช้งานได้ตามปกติ ไม่มีความเสียหาย\n2. ไม่มีคราบสกปรกชัดเจน"},"weight":1,"expect":4,"no":12,"id":"OFFICE-12","night":false,"outdoor":false,"extra":null},{"area":{"zh":"卫生间","en":"Restroom / Toilet","th":"ห้องน้ำ"},"item":{"zh":"地面、墙面及窗户（玻璃）","en":"Floor, Walls & Windows (Glass)","th":"พื้น ผนัง และหน้าต่าง (กระจก)"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"1. 墙面、地面完整无破损、无明显污渍\n2. 窗户完整、无明显污渍","en":"1. Walls and floor intact; no damage or visible stains\n2. Windows intact; no visible stains","th":"1. ผนังและพื้นสมบูรณ์ ไม่มีรอยแตกหรือคราบสกปรกชัดเจน\n2. หน้าต่างสมบูรณ์ ไม่มีคราบสกปรกชัดเจน"},"weight":1,"expect":4,"no":13,"id":"OFFICE-13","night":false,"outdoor":false,"extra":null},{"area":{"zh":"卫生间","en":"Restroom / Toilet","th":"ห้องน้ำ"},"item":{"zh":"管道","en":"Plumbing / Pipework","th":"ระบบท่อ"},"method":{"zh":"目视+操作测试","en":"Visual Inspection + Functional Test","th":"ตรวจสอบด้วยสายตา + ทดสอบการใช้งาน"},"std":{"zh":"无破损、漏水现象","en":"No damage or water leakage","th":"ไม่มีรอยแตกหรือการรั่วซึมของน้ำ"},"weight":3,"expect":3,"no":14,"id":"OFFICE-14","night":false,"outdoor":false,"extra":null},{"area":{"zh":"会议室（含培训室）","en":"Meeting Room (incl. Training Room)","th":"ห้องประชุม (รวมห้องฝึกอบรม)"},"item":{"zh":"地面、墙面及窗户（玻璃）","en":"Floor, Walls & Windows (Glass)","th":"พื้น ผนัง และหน้าต่าง (กระจก)"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"1. 墙面、地面完整无破损、无明显污渍\n2. 窗户完整、无明显污渍","en":"1. Walls and floor intact; no damage or visible stains\n2. Windows intact; no visible stains","th":"1. ผนังและพื้นสมบูรณ์ ไม่มีรอยแตกหรือคราบสกปรกชัดเจน\n2. หน้าต่างสมบูรณ์ ไม่มีคราบสกปรกชัดเจน"},"weight":1,"expect":4,"no":15,"id":"OFFICE-15","night":false,"outdoor":false,"extra":null},{"area":{"zh":"会议室（含培训室）","en":"Meeting Room (incl. Training Room)","th":"ห้องประชุม (รวมห้องฝึกอบรม)"},"item":{"zh":"多媒体设备","en":"Multimedia Equipment","th":"อุปกรณ์มัลติมีเดีย"},"method":{"zh":"目视+操作测试","en":"Visual Inspection + Functional Test","th":"ตรวจสอบด้วยสายตา + ทดสอบการใช้งาน"},"std":{"zh":"主体设备可正常使用、无损坏\n配件（遥控器、话筒等）电量充足","en":"Main devices functioning normally; no damage\nAccessories (remote controls, microphones, etc.) adequately charged","th":"อุปกรณ์หลักทำงานได้ตามปกติ ไม่มีความเสียหาย\nอุปกรณ์เสริม (รีโมต ไมโครโฟน ฯลฯ) มีพลังงานเพียงพอ"},"weight":1,"expect":2,"no":16,"id":"OFFICE-16","night":false,"outdoor":false,"extra":null},{"area":{"zh":"会议室（含培训室）","en":"Meeting Room (incl. Training Room)","th":"ห้องประชุม (รวมห้องฝึกอบรม)"},"item":{"zh":"家具","en":"Furniture","th":"เฟอร์นิเจอร์"},"method":{"zh":"目视+操作测试","en":"Visual Inspection + Functional Test","th":"ตรวจสอบด้วยสายตา + ทดสอบการใช้งาน"},"std":{"zh":"无破损、污渍、无法使用情况","en":"No damage, stains, or items rendered unusable","th":"ไม่มีรอยแตกหัก คราบสกปรก หรือสิ่งของที่ใช้งานไม่ได้"},"weight":1,"expect":3,"no":17,"id":"OFFICE-17","night":false,"outdoor":false,"extra":null},{"area":{"zh":"各办公室","en":"Individual Offices","th":"ห้องสำนักงานแต่ละห้อง"},"item":{"zh":"地面、墙面及窗户（玻璃）","en":"Floor, Walls & Windows (Glass)","th":"พื้น ผนัง และหน้าต่าง (กระจก)"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"1. 墙面、地面完整无破损、无明显污渍\n2. 窗户完整、无明显污渍","en":"1. Walls and floor intact; no damage or visible stains\n2. Windows intact; no visible stains","th":"1. ผนังและพื้นสมบูรณ์ ไม่มีรอยแตกหรือคราบสกปรกชัดเจน\n2. หน้าต่างสมบูรณ์ ไม่มีคราบสกปรกชัดเจน"},"weight":1,"expect":5,"no":18,"id":"OFFICE-18","night":false,"outdoor":false,"extra":null},{"area":{"zh":"各办公室","en":"Individual Offices","th":"ห้องสำนักงานแต่ละห้อง"},"item":{"zh":"电路","en":"Electrical Wiring","th":"ระบบไฟฟ้า"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"无违规接线现象","en":"No unauthorized or non-compliant wiring connections","th":"ไม่มีการเดินสายไฟที่ไม่ได้รับอนุญาตหรือไม่เป็นไปตามมาตรฐาน"},"weight":3,"expect":5,"no":19,"id":"OFFICE-19","night":false,"outdoor":false,"extra":null},{"area":{"zh":"茶水间","en":"Pantry","th":"ห้องพักรับประทานอาหาร / ห้องชา"},"item":{"zh":"地面、墙面及窗户（玻璃）","en":"Floor, Walls & Windows (Glass)","th":"พื้น ผนัง และหน้าต่าง (กระจก)"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"1. 墙面、地面完整无破损、无明显污渍\n2. 窗户完整、无明显污渍","en":"1. Walls and floor intact; no damage or visible stains\n2. Windows intact; no visible stains","th":"1. ผนังและพื้นสมบูรณ์ ไม่มีรอยแตกหรือคราบสกปรกชัดเจน\n2. หน้าต่างสมบูรณ์ ไม่มีคราบสกปรกชัดเจน"},"weight":1,"expect":3,"no":20,"id":"OFFICE-20","night":false,"outdoor":false,"extra":null},{"area":{"zh":"茶水间","en":"Pantry","th":"ห้องพักรับประทานอาหาร / ห้องชา"},"item":{"zh":"电器","en":"Electrical Appliances","th":"เครื่องใช้ไฟฟ้า"},"method":{"zh":"目视+操作测试","en":"Visual Inspection + Functional Test","th":"ตรวจสอบด้วยสายตา + ทดสอบการใช้งาน"},"std":{"zh":"1. 冰箱、微波炉等可正常使用\n2. 微波炉无食物、残渣残留","en":"1. Refrigerator, microwave, and other appliances functioning normally\n2. Microwave interior free of food residue or debris","th":"1. ตู้เย็น ไมโครเวฟ และเครื่องใช้ไฟฟ้าอื่นๆ ทำงานได้ตามปกติ\n2. ภายในไมโครเวฟไม่มีเศษอาหารหรือสิ่งสกปรกตกค้าง"},"weight":1,"expect":3,"no":21,"id":"OFFICE-21","night":false,"outdoor":false,"extra":null},{"area":{"zh":"茶水间","en":"Pantry","th":"ห้องพักรับประทานอาหาร / ห้องชา"},"item":{"zh":"家具","en":"Furniture","th":"เฟอร์นิเจอร์"},"method":{"zh":"目视+操作测试","en":"Visual Inspection + Functional Test","th":"ตรวจสอบด้วยสายตา + ทดสอบการใช้งาน"},"std":{"zh":"无破损、污渍、无法使用情况","en":"No damage, stains, or items rendered unusable","th":"ไม่มีรอยแตกหัก คราบสกปรก หรือสิ่งของที่ใช้งานไม่ได้"},"weight":1,"expect":2,"no":22,"id":"OFFICE-22","night":false,"outdoor":false,"extra":null},{"area":{"zh":"各副楼梯通道","en":"Secondary Staircase Corridors","th":"ทางเดินบันไดรอง"},"item":{"zh":"地面、墙面及窗户（玻璃）","en":"Floor, Walls & Windows (Glass)","th":"พื้น ผนัง และหน้าต่าง (กระจก)"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"1. 墙面、地面完整无破损、无明显污渍\n2. 窗户完整、无明显污渍","en":"1. Walls and floor intact; no damage or visible stains\n2. Windows intact; no visible stains","th":"1. ผนังและพื้นสมบูรณ์ ไม่มีรอยแตกหรือคราบสกปรกชัดเจน\n2. หน้าต่างสมบูรณ์ ไม่มีคราบสกปรกชัดเจน"},"weight":1,"expect":5,"no":23,"id":"OFFICE-23","night":false,"outdoor":false,"extra":null},{"area":{"zh":"各副楼梯通道","en":"Secondary Staircase Corridors","th":"ทางเดินบันไดรอง"},"item":{"zh":"楼梯","en":"Staircase","th":"บันได"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"楼梯主体无损坏","en":"Staircase structure intact; no damage","th":"โครงสร้างบันไดสมบูรณ์ ไม่มีความเสียหาย"},"weight":3,"expect":5,"no":24,"id":"OFFICE-24","night":false,"outdoor":false,"extra":null},{"area":{"zh":"各副楼梯通道","en":"Secondary Staircase Corridors","th":"ทางเดินบันไดรอง"},"item":{"zh":"灯具及安全设施","en":"Lighting & Safety Facilities","th":"อุปกรณ์ให้แสงสว่างและสิ่งอำนวยความปลอดภัย"},"method":{"zh":"目视+操作测试","en":"Visual Inspection + Functional Test","th":"ตรวจสอบด้วยสายตา + ทดสอบการใช้งาน"},"std":{"zh":"照明、应急照明等正常使用","en":"General lighting and emergency lighting functioning normally","th":"ไฟทั่วไปและไฟฉุกเฉินทำงานได้ตามปกติ"},"weight":3,"expect":4,"night":true,"no":25,"id":"OFFICE-25","outdoor":false,"extra":null}]},{"id":"CANTEEN","name":{"zh":"食堂","en":"Canteen","th":"โรงอาหาร"},"title":{"zh":"食堂月度点检表","en":"Canteen Monthly Inspection Checklist","th":"รายการตรวจสอบโรงอาหารประจำเดือน"},"items":[{"area":{"zh":"人员管理","en":"Personnel Management","th":"การบริหารจัดการบุคลากร"},"item":{"zh":"从业人员健康证","en":"Staff Health Certificate","th":"ใบรับรองสุขภาพของพนักงาน"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"厨师及服务人员需持有效健康证并在有效期内","en":"All kitchen and service staff must hold a valid, unexpired health certificate","th":"พ่อครัว แม่ครัว และพนักงานบริการต้องถือใบรับรองสุขภาพที่ยังไม่หมดอายุ"},"weight":3,"expect":3,"extra":"expiry","no":1,"id":"CANTEEN-01","night":false,"outdoor":false},{"area":{"zh":"人员管理","en":"Personnel Management","th":"การบริหารจัดการบุคลากร"},"item":{"zh":"工作服与个人卫生","en":"Work Attire & Personal Hygiene","th":"ชุดทำงานและสุขอนามัยส่วนบุคคล"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"工作服干净整洁，佩戴帽子、口罩，不佩戴饰品","en":"Uniform clean and tidy; staff wearing hats and masks; no jewellery","th":"ชุดทำงานสะอาดและเรียบร้อย สวมหมวกและหน้ากาก ไม่สวมเครื่องประดับ"},"weight":3,"expect":2,"no":2,"id":"CANTEEN-02","night":false,"outdoor":false,"extra":null},{"area":{"zh":"食材管理","en":"Food Ingredient Management","th":"การบริหารจัดการวัตถุดิบอาหาร"},"item":{"zh":"食品保质期","en":"Food Expiry Date","th":"วันหมดอายุของอาหาร"},"method":{"zh":"抽检","en":"Spot Check","th":"การสุ่มตรวจ"},"std":{"zh":"所有食材在保质期内","en":"All food ingredients within their expiry date","th":"วัตถุดิบอาหารทั้งหมดยังไม่หมดอายุ"},"weight":3,"expect":3,"no":3,"id":"CANTEEN-03","night":false,"outdoor":false,"extra":null},{"area":{"zh":"食材管理","en":"Food Ingredient Management","th":"การบริหารจัดการวัตถุดิบอาหาร"},"item":{"zh":"食品储存","en":"Food Storage","th":"การเก็บรักษาอาหาร"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"生熟分开：生食与熟食分开存放\n冰箱温度：冷藏0–4℃，冷冻≤-18℃\n食品标识：开封食材需标识日期","en":"Raw and cooked foods stored separately\nRefrigerator temperature: chilled 0–4°C, frozen ≤ -18°C\nLabelling: opened ingredients must be labelled with date","th":"แยกเก็บอาหารดิบและอาหารสุก\nอุณหภูมิตู้เย็น: แช่เย็น 0–4°C แช่แข็ง ≤ -18°C\nการติดฉลาก: วัตถุดิบที่เปิดแล้วต้องติดฉลากระบุวันที่"},"weight":3,"expect":4,"extra":"temp","no":4,"id":"CANTEEN-04","night":false,"outdoor":false},{"area":{"zh":"食品加工","en":"Food Processing","th":"การแปรรูปอาหาร"},"item":{"zh":"加工环境卫生","en":"Processing Area Hygiene","th":"สุขอนามัยพื้นที่แปรรูปอาหาร"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"加工区干净无积水、无垃圾","en":"Processing area clean; no water accumulation or waste","th":"พื้นที่แปรรูปสะอาด ไม่มีน้ำขัง ไม่มีขยะ"},"weight":3,"expect":3,"no":5,"id":"CANTEEN-05","night":false,"outdoor":false,"extra":null},{"area":{"zh":"餐具管理","en":"Utensil Management","th":"การจัดการภาชนะและอุปกรณ์"},"item":{"zh":"餐具清洗消毒","en":"Utensil Washing & Disinfection","th":"การล้างและฆ่าเชื้อภาชนะ"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"餐具必须消毒并分类存放","en":"All utensils must be disinfected and stored by category","th":"ภาชนะทั้งหมดต้องผ่านการฆ่าเชื้อและจัดเก็บแยกประเภท"},"weight":3,"expect":3,"no":6,"id":"CANTEEN-06","night":false,"outdoor":false,"extra":null},{"area":{"zh":"餐具管理","en":"Utensil Management","th":"การจัดการภาชนะและอุปกรณ์"},"item":{"zh":"消毒记录","en":"Disinfection Record","th":"บันทึกการฆ่าเชื้อ"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"每日有消毒记录","en":"Disinfection records completed daily","th":"มีบันทึกการฆ่าเชื้อครบถ้วนทุกวัน"},"weight":3,"expect":2,"no":7,"id":"CANTEEN-07","night":false,"outdoor":false,"extra":null},{"area":{"zh":"食堂环境","en":"Canteen Environment","th":"สภาพแวดล้อมโรงอาหาร"},"item":{"zh":"地面卫生","en":"Floor Hygiene","th":"สุขอนามัยพื้น"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"地面干净、防滑、无油污","en":"Floor clean, non-slip, and free of grease","th":"พื้นสะอาด กันลื่น และไม่มีคราบน้ำมัน"},"weight":1,"expect":3,"no":8,"id":"CANTEEN-08","night":false,"outdoor":false,"extra":null},{"area":{"zh":"食堂环境","en":"Canteen Environment","th":"สภาพแวดล้อมโรงอาหาร"},"item":{"zh":"排水系统","en":"Drainage System","th":"ระบบระบายน้ำ"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"排水畅通，无堵塞","en":"Drainage flowing freely; no blockage","th":"ระบบระบายน้ำไหลได้สะดวก ไม่มีการอุดตัน"},"weight":1,"expect":2,"no":9,"id":"CANTEEN-09","night":false,"outdoor":false,"extra":null},{"area":{"zh":"食堂环境","en":"Canteen Environment","th":"สภาพแวดล้อมโรงอาหาร"},"item":{"zh":"防虫防鼠","en":"Pest & Rodent Control","th":"การควบคุมแมลงและหนู"},"method":{"zh":"目视+操作测试","en":"Visual Inspection + Functional Test","th":"ตรวจสอบด้วยสายตา + ทดสอบการใช้งาน"},"std":{"zh":"有防鼠设施、防虫灯","en":"Rodent-proof facilities and insect-repellent lighting in place","th":"มีอุปกรณ์ป้องกันหนูและไฟไล่แมลง"},"weight":3,"expect":3,"no":10,"id":"CANTEEN-10","night":false,"outdoor":false,"extra":null},{"area":{"zh":"食堂环境","en":"Canteen Environment","th":"สภาพแวดล้อมโรงอาหาร"},"item":{"zh":"垃圾处理","en":"Waste Management","th":"การจัดการขยะ"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"垃圾分类，日产日清","en":"Waste sorted by category; cleared daily","th":"แยกประเภทขยะ เก็บขยะทุกวัน"},"weight":1,"expect":2,"no":11,"id":"CANTEEN-11","night":false,"outdoor":false,"extra":null},{"area":{"zh":"食品留样","en":"Food Sample Retention","th":"การเก็บตัวอย่างอาหาร"},"item":{"zh":"留样制度","en":"Sample Retention Protocol","th":"ระเบียบการเก็บตัวอย่างอาหาร"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"每餐食品留样不少于100g，保存48小时","en":"Food samples of no less than 100 g retained per meal and kept for 48 hours","th":"เก็บตัวอย่างอาหารไม่น้อยกว่า 100 กรัมต่อมื้อ และเก็บรักษาไว้ 48 ชั่วโมง"},"weight":3,"expect":3,"no":12,"id":"CANTEEN-12","night":false,"outdoor":false,"extra":null},{"area":{"zh":"运营管理","en":"Operations Management","th":"การบริหารการดำเนินงาน"},"item":{"zh":"菜品公示","en":"Daily Menu Display","th":"การประกาศเมนูประจำวัน"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"每日菜单公示","en":"Daily menu posted and displayed","th":"เมนูประจำวันติดประกาศเรียบร้อย"},"weight":1,"expect":1,"no":13,"id":"CANTEEN-13","night":false,"outdoor":false,"extra":null},{"area":{"zh":"公共区域","en":"Common Areas","th":"พื้นที่ส่วนกลาง"},"item":{"zh":"楼梯","en":"Staircase","th":"บันได"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"楼梯主体无损坏","en":"Staircase structure intact; no damage","th":"โครงสร้างบันไดสมบูรณ์ ไม่มีความเสียหาย"},"weight":3,"expect":2,"no":14,"id":"CANTEEN-14","night":false,"outdoor":false,"extra":null},{"area":{"zh":"公共区域","en":"Common Areas","th":"พื้นที่ส่วนกลาง"},"item":{"zh":"门","en":"Door","th":"ประตู"},"method":{"zh":"目视+操作测试","en":"Visual Inspection + Functional Test","th":"ตรวจสอบด้วยสายตา + ทดสอบการใช้งาน"},"std":{"zh":"正常开关，无功能性问题，无结构性损坏","en":"Opens and closes normally; no functional or structural defects","th":"เปิด-ปิดได้ตามปกติ ไม่มีข้อบกพร่องด้านการใช้งานหรือโครงสร้าง"},"weight":1,"expect":2,"no":15,"id":"CANTEEN-15","night":false,"outdoor":false,"extra":null},{"area":{"zh":"公共区域","en":"Common Areas","th":"พื้นที่ส่วนกลาง"},"item":{"zh":"空调、风扇","en":"Air Conditioner & Fan","th":"เครื่องปรับอากาศและพัดลม"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"可正常使用，遥控器等设备无遗失","en":"Functioning normally; remote controls and accessories present","th":"ทำงานได้ตามปกติ รีโมตและอุปกรณ์เสริมครบถ้วน"},"weight":1,"expect":3,"no":16,"id":"CANTEEN-16","night":false,"outdoor":false,"extra":null},{"area":{"zh":"公共区域","en":"Common Areas","th":"พื้นที่ส่วนกลาง"},"item":{"zh":"就餐环境","en":"Dining Environment","th":"สภาพแวดล้อมพื้นที่รับประทานอาหาร"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"桌椅整洁，无食物残留及污渍","en":"Tables and chairs clean; no food residue or stains","th":"โต๊ะและเก้าอี้สะอาด ไม่มีเศษอาหารหรือคราบสกปรก"},"weight":1,"expect":4,"no":17,"id":"CANTEEN-17","night":false,"outdoor":false,"extra":null},{"area":{"zh":"公共区域","en":"Common Areas","th":"พื้นที่ส่วนกลาง"},"item":{"zh":"饮用水设备","en":"Drinking Water Equipment","th":"อุปกรณ์น้ำดื่ม"},"method":{"zh":"目视+操作测试","en":"Visual Inspection + Functional Test","th":"ตรวจสอบด้วยสายตา + ทดสอบการใช้งาน"},"std":{"zh":"饮水设备清洁无污渍，无功能性损坏，可正常使用","en":"Drinking water equipment clean, undamaged, and functioning normally","th":"อุปกรณ์น้ำดื่มสะอาด ไม่มีความเสียหาย และใช้งานได้ตามปกติ"},"weight":3,"expect":2,"no":18,"id":"CANTEEN-18","night":false,"outdoor":false,"extra":null},{"area":{"zh":"公共区域","en":"Common Areas","th":"พื้นที่ส่วนกลาง"},"item":{"zh":"地面、墙面及窗户（玻璃）","en":"Floor, Walls & Windows (Glass)","th":"พื้น ผนัง และหน้าต่าง (กระจก)"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"1. 墙面、地面完整无破损、无明显污渍\n2. 窗户完整、无明显污渍","en":"1. Walls and floor intact; no damage or visible stains\n2. Windows intact; no visible stains","th":"1. ผนังและพื้นสมบูรณ์ ไม่มีรอยแตกหรือคราบสกปรกชัดเจน\n2. หน้าต่างสมบูรณ์ ไม่มีคราบสกปรกชัดเจน"},"weight":1,"expect":4,"no":19,"id":"CANTEEN-19","night":false,"outdoor":false,"extra":null},{"area":{"zh":"公共区域","en":"Common Areas","th":"พื้นที่ส่วนกลาง"},"item":{"zh":"灯具及安全设施","en":"Lighting & Safety Facilities","th":"อุปกรณ์ให้แสงสว่างและสิ่งอำนวยความปลอดภัย"},"method":{"zh":"目视+操作测试","en":"Visual Inspection + Functional Test","th":"ตรวจสอบด้วยสายตา + ทดสอบการใช้งาน"},"std":{"zh":"照明、应急照明等正常使用，无损坏","en":"General and emergency lighting functioning normally; no damage","th":"ไฟทั่วไปและไฟฉุกเฉินทำงานได้ตามปกติ ไม่มีความเสียหาย"},"weight":3,"expect":3,"night":true,"no":20,"id":"CANTEEN-20","outdoor":false,"extra":null}]},{"id":"FACTORY","name":{"zh":"厂区","en":"Factory Perimeter","th":"บริเวณรอบโรงงาน"},"title":{"zh":"厂区月度点检表","en":"Factory Perimeter Inspection Checklist","th":"รายการตรวจสอบบริเวณรอบโรงงาน"},"items":[{"area":{"zh":"厂区外围","en":"Factory Perimeter","th":"บริเวณรอบโรงงาน"},"item":{"zh":"围墙完整性","en":"Perimeter Wall Integrity","th":"ความสมบูรณ์ของกำแพงรอบโรงงาน"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"围墙完好无破损、无攀爬隐患","en":"Perimeter wall intact; no damage or climbing hazards","th":"กำแพงรอบโรงงานสมบูรณ์ ไม่มีความเสียหายหรือความเสี่ยงต่อการปีนป่าย"},"weight":3,"expect":5,"outdoor":true,"no":1,"id":"FACTORY-01","night":false,"extra":null},{"area":{"zh":"厂区外围","en":"Factory Perimeter","th":"บริเวณรอบโรงงาน"},"item":{"zh":"厂区道路","en":"Factory Roads","th":"ถนนภายในโรงงาน"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"道路平整，无明显坑洞","en":"Roads even and level; no significant potholes","th":"ถนนราบเรียบ ไม่มีหลุมบ่อชัดเจน"},"weight":1,"expect":4,"outdoor":true,"no":2,"id":"FACTORY-02","night":false,"extra":null},{"area":{"zh":"厂区外围","en":"Factory Perimeter","th":"บริเวณรอบโรงงาน"},"item":{"zh":"厂区照明","en":"Factory Lighting","th":"ระบบแสงสว่างในโรงงาน"},"method":{"zh":"目视+操作测试","en":"Visual Inspection + Functional Test","th":"ตรวจสอบด้วยสายตา + ทดสอบการใช้งาน"},"std":{"zh":"照明设施齐全，无损坏","en":"Lighting facilities complete and undamaged","th":"อุปกรณ์ให้แสงสว่างครบถ้วน ไม่มีความเสียหาย"},"weight":3,"expect":4,"outdoor":true,"night":true,"no":3,"id":"FACTORY-03","extra":null},{"area":{"zh":"厂区外围","en":"Factory Perimeter","th":"บริเวณรอบโรงงาน"},"item":{"zh":"绿化维护","en":"Landscaping Maintenance","th":"การบำรุงรักษาภูมิทัศน์"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"草坪整洁、树木修剪规范","en":"Lawns tidy; trees and shrubs pruned in accordance with standards","th":"สนามหญ้าเรียบร้อย ตัดแต่งต้นไม้ตามมาตรฐาน"},"weight":1,"expect":3,"outdoor":true,"no":4,"id":"FACTORY-04","night":false,"extra":null},{"area":{"zh":"厂区外围","en":"Factory Perimeter","th":"บริเวณรอบโรงงาน"},"item":{"zh":"垃圾管理","en":"Waste Management","th":"การจัดการขยะ"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"无乱堆垃圾","en":"No unauthorised waste dumping or accumulation","th":"ไม่มีการทิ้งหรือกองขยะโดยไม่ได้รับอนุญาต"},"weight":1,"expect":3,"outdoor":true,"no":5,"id":"FACTORY-05","night":false,"extra":null},{"area":{"zh":"大门区域","en":"Main Gate Area","th":"บริเวณประตูหลัก"},"item":{"zh":"门禁系统","en":"Access Control System","th":"ระบบควบคุมการเข้าออก"},"method":{"zh":"目视+操作测试","en":"Visual Inspection + Functional Test","th":"ตรวจสอบด้วยสายตา + ทดสอบการใช้งาน"},"std":{"zh":"门禁设备正常","en":"Access control equipment functioning normally","th":"อุปกรณ์ควบคุมการเข้าออกทำงานได้ตามปกติ"},"weight":3,"expect":2,"outdoor":true,"no":6,"id":"FACTORY-06","night":false,"extra":null},{"area":{"zh":"大门区域","en":"Main Gate Area","th":"บริเวณประตูหลัก"},"item":{"zh":"道闸系统","en":"Vehicle Barrier System","th":"ระบบกั้นยานพาหนะ"},"method":{"zh":"目视+操作测试","en":"Visual Inspection + Functional Test","th":"ตรวจสอบด้วยสายตา + ทดสอบการใช้งาน"},"std":{"zh":"道闸运行正常","en":"Vehicle barrier operating normally","th":"ระบบกั้นยานพาหนะทำงานได้ตามปกติ"},"weight":3,"expect":2,"outdoor":true,"no":7,"id":"FACTORY-07","night":false,"extra":null},{"area":{"zh":"保安室","en":"Security Booth","th":"ห้องยามรักษาความปลอดภัย"},"item":{"zh":"访客管理","en":"Visitor Management","th":"การจัดการผู้เยี่ยมชม"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"访客登记规范","en":"Visitor registration completed in accordance with procedures","th":"การลงทะเบียนผู้เยี่ยมชมดำเนินการตามขั้นตอนที่กำหนด"},"weight":1,"expect":2,"no":8,"id":"FACTORY-08","night":false,"outdoor":false,"extra":null},{"area":{"zh":"保安室","en":"Security Booth","th":"ห้องยามรักษาความปลอดภัย"},"item":{"zh":"值班人员","en":"Duty Personnel","th":"เจ้าหน้าที่เวรประจำการ"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"按排班在岗","en":"Duty personnel on post in accordance with roster","th":"เจ้าหน้าที่เวรประจำการตามตารางเวร"},"weight":1,"expect":1,"no":9,"id":"FACTORY-09","night":false,"outdoor":false,"extra":null},{"area":{"zh":"保安室","en":"Security Booth","th":"ห้องยามรักษาความปลอดภัย"},"item":{"zh":"值班记录","en":"Duty Log","th":"สมุดบันทึกประจำเวร"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"值班记录完整","en":"Duty log complete and up to date","th":"สมุดบันทึกประจำเวรครบถ้วนและเป็นปัจจุบัน"},"weight":1,"expect":2,"no":10,"id":"FACTORY-10","night":false,"outdoor":false,"extra":null},{"area":{"zh":"保安室","en":"Security Booth","th":"ห้องยามรักษาความปลอดภัย"},"item":{"zh":"监控系统","en":"CCTV System","th":"ระบบกล้องวงจรปิด"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"监控设备正常，摄像头覆盖关键区域，无画面缺失","en":"CCTV equipment functioning normally; cameras covering key areas; no missing footage","th":"อุปกรณ์กล้องวงจรปิดทำงานได้ตามปกติ กล้องครอบคลุมพื้นที่สำคัญ ไม่มีภาพหาย"},"weight":3,"expect":3,"no":11,"id":"FACTORY-11","night":false,"outdoor":false,"extra":null},{"area":{"zh":"保安室","en":"Security Booth","th":"ห้องยามรักษาความปลอดภัย"},"item":{"zh":"报警系统","en":"Alarm System","th":"ระบบสัญญาณเตือนภัย"},"method":{"zh":"目视+操作测试","en":"Visual Inspection + Functional Test","th":"ตรวจสอบด้วยสายตา + ทดสอบการใช้งาน"},"std":{"zh":"报警设备正常","en":"Alarm equipment functioning normally","th":"อุปกรณ์สัญญาณเตือนภัยทำงานได้ตามปกติ"},"weight":3,"expect":2,"no":12,"id":"FACTORY-12","night":false,"outdoor":false,"extra":null},{"area":{"zh":"厂区公共区域","en":"Factory Common Areas","th":"พื้นที่ส่วนกลางในโรงงาน"},"item":{"zh":"标识标牌","en":"Signage","th":"ป้ายสัญลักษณ์และป้ายบอกทาง"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"指示标识清晰，无损坏","en":"Directional signs clear and undamaged","th":"ป้ายบอกทางชัดเจน ไม่มีความเสียหาย"},"weight":1,"expect":4,"outdoor":true,"no":13,"id":"FACTORY-13","night":false,"extra":null},{"area":{"zh":"厂区公共区域","en":"Factory Common Areas","th":"พื้นที่ส่วนกลางในโรงงาน"},"item":{"zh":"疏散指示","en":"Evacuation Signs","th":"ป้ายทางหนีไฟ"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"疏散指示灯正常","en":"Evacuation indicator lights functioning normally","th":"ไฟป้ายทางหนีไฟทำงานได้ตามปกติ"},"weight":3,"expect":4,"night":true,"no":14,"id":"FACTORY-14","outdoor":false,"extra":null},{"area":{"zh":"停车场","en":"Car Park","th":"ลานจอดรถ"},"item":{"zh":"停车秩序","en":"Parking Order","th":"ระเบียบการจอดรถ"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"车辆按线停放","en":"Vehicles parked within designated markings","th":"ยานพาหนะจอดภายในเส้นที่กำหนด"},"weight":1,"expect":3,"outdoor":true,"no":15,"id":"FACTORY-15","night":false,"extra":null},{"area":{"zh":"停车场","en":"Car Park","th":"ลานจอดรถ"},"item":{"zh":"停车标识","en":"Parking Signage","th":"ป้ายสัญลักษณ์จอดรถ"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"停车标识清晰","en":"Parking signs clear and visible","th":"ป้ายสัญลักษณ์จอดรถชัดเจน"},"weight":1,"expect":2,"outdoor":true,"no":16,"id":"FACTORY-16","night":false,"extra":null},{"area":{"zh":"停车场","en":"Car Park","th":"ลานจอดรถ"},"item":{"zh":"地面状况","en":"Ground Condition","th":"สภาพพื้น"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"无严重污渍、无积水","en":"No significant stains or water accumulation","th":"ไม่มีคราบสกปรกรุนแรงหรือน้ำขัง"},"weight":1,"expect":3,"outdoor":true,"no":17,"id":"FACTORY-17","night":false,"extra":null},{"area":{"zh":"车棚","en":"Motorcycle / Bicycle Shelter","th":"โรงจอดรถมอเตอร์ไซค์ / จักรยาน"},"item":{"zh":"车棚结构","en":"Shelter Structure","th":"โครงสร้างหลังคาคลุมรถ"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"主体结构牢固，无损坏","en":"Main structure sturdy and undamaged","th":"โครงสร้างหลักแข็งแรง ไม่มีความเสียหาย"},"weight":3,"expect":3,"outdoor":true,"no":18,"id":"FACTORY-18","night":false,"extra":null},{"area":{"zh":"车棚","en":"Motorcycle / Bicycle Shelter","th":"โรงจอดรถมอเตอร์ไซค์ / จักรยาน"},"item":{"zh":"车辆摆放","en":"Vehicle Arrangement","th":"การจัดวางยานพาหนะ"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"摩托车摆放整齐","en":"Motorcycles parked in an orderly manner","th":"มอเตอร์ไซค์จอดเป็นระเบียบ"},"weight":1,"expect":3,"outdoor":true,"no":19,"id":"FACTORY-19","night":false,"extra":null},{"area":{"zh":"吸烟区","en":"Designated Smoking Area","th":"เขตสูบบุหรี่ที่กำหนด"},"item":{"zh":"吸烟区标识","en":"Smoking Area Signage","th":"ป้ายเขตสูบบุหรี่"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"标识完整清晰","en":"Signage complete and clearly visible","th":"ป้ายครบถ้วนและมองเห็นได้ชัดเจน"},"weight":1,"expect":2,"outdoor":true,"no":20,"id":"FACTORY-20","night":false,"extra":null},{"area":{"zh":"吸烟区","en":"Designated Smoking Area","th":"เขตสูบบุหรี่ที่กำหนด"},"item":{"zh":"烟灰桶、遮阳伞","en":"Ashtray Bin & Sunshade Umbrella","th":"ถังทำลายบุหรี่และร่มกันแดด"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"设置烟灰桶，无损坏","en":"Ashtray bin in place and undamaged","th":"มีถังทำลายบุหรี่และไม่มีความเสียหาย"},"weight":1,"expect":2,"outdoor":true,"no":21,"id":"FACTORY-21","night":false,"extra":null},{"area":{"zh":"吸烟区","en":"Designated Smoking Area","th":"เขตสูบบุหรี่ที่กำหนด"},"item":{"zh":"卫生情况","en":"Hygiene Condition","th":"สภาพสุขอนามัย"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"地面整洁，无垃圾散落","en":"Floor clean; no scattered waste","th":"พื้นสะอาด ไม่มีขยะกระจายอยู่"},"weight":1,"expect":2,"outdoor":true,"no":22,"id":"FACTORY-22","night":false,"extra":null},{"area":{"zh":"吸烟区","en":"Designated Smoking Area","th":"เขตสูบบุหรี่ที่กำหนด"},"item":{"zh":"安全距离","en":"Safety Clearance Distance","th":"ระยะห่างเพื่อความปลอดภัย"},"method":{"zh":"目视","en":"Visual Inspection","th":"ตรวจสอบด้วยสายตา"},"std":{"zh":"安全距离足够，远离生产区域，周边无易燃物","en":"Adequate safety clearance maintained; location remote from production areas; no flammable materials in proximity","th":"รักษาระยะห่างเพื่อความปลอดภัยอย่างเพียงพอ ห่างจากพื้นที่การผลิต ไม่มีวัสดุไวไฟในบริเวณใกล้เคียง"},"weight":3,"expect":3,"outdoor":true,"no":23,"id":"FACTORY-23","night":false,"extra":null}]}];
 
 const L = createContext({lang:"zh"});
 const useL = ()=>useContext(L);
@@ -167,6 +245,7 @@ function Svg({n,s=16,style,cls}){
   image:<g><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></g>,
   globe:<g><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></g>,
   qr:<g><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21h.01M17 21h4v-4"/></g>,
+  shield:<g><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></g>,
   clip:<g><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 13l2 2 4-4.5"/></g>,
   download:<g><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></g>,
   eye:<g><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g>,
@@ -196,7 +275,7 @@ function compressToDataURL(src,cb){const rd=new FileReader();rd.onload=e=>{const
 function buildPalette(depts){const m={};let h=210;depts.forEach(d=>{const[r,g,b]=hsv(((h%360)+360)%360/360,0.62,0.7);m[d]=`rgb(${r},${g},${b})`;h+=137.508});return m;}
 function hsv(h,s,v){let i=Math.floor(h*6),f=h*6-i,p=v*(1-s),q=v*(1-f*s),t=v*(1-(1-f)*s),r,g,b;[[v,t,p],[q,v,p],[p,v,t],[p,q,v],[t,p,v],[v,p,q]][i%6].forEach((x,k)=>{if(k===0)r=x;if(k===1)g=x;if(k===2)b=x});return[Math.round(r*255),Math.round(g*255),Math.round(b*255)];}
 
-const NAVK=[["dash","dash"],["ledger","list"],["stock","clip"],["transfer","tf"],["dispose","box"],["labels","tag"]];
+const NAVK=[["dash","dash"],["ledger","list"],["stock","clip"],["inspect","shield"],["transfer","tf"],["dispose","box"],["labels","tag"]];
 const LANGS=[["zh","中"],["en","EN"],["th","ไทย"]];
 
 function App(){
@@ -208,6 +287,7 @@ function App(){
  const [photos,setPhotos]=useState({}); const [printA,setPrintA]=useState(null); const [printBatch,setPrintBatch]=useState(null); const [camFor,setCamFor]=useState(null);
  const [cfg,setCfg]=useState(null); const [auth,setAuth]=useState(null); const [permOpen,setPermOpen]=useState(false); const [upN,setUpN]=useState(0);
  const [stocks,setStocks]=useState([]); const [scanOpen,setScanOpen]=useState(false); const [toast,setToast]=useState(""); const toastTm=useRef();
+ const [inRecs,setInRecs]=useState([]); const [inErr,setInErr]=useState("");
  const [stErr,setStErr]=useState(""); const [user,setUser]=useState(undefined); const [prof,setProf]=useState(null); const [loginBusy,setLoginBusy]=useState(false); const [pwdOpen,setPwdOpen]=useState(false); const [acctMenu,setAcctMenu]=useState(false); const migRef=useRef(false);
  useEffect(()=>AUTH.onAuthStateChanged(u=>setUser(u||null)),[]);
  useEffect(()=>{localStorage.setItem(LKEY,lang);},[lang]);
@@ -215,6 +295,7 @@ function App(){
  useEffect(()=>{if(!user){setCfg(null);return;}return live((ok,bad)=>CFG().onSnapshot(d=>{ok();setCfg(d.exists?d.data():{accounts:[]});},bad),()=>setCfg(c=>c&&!c.denied?c:{accounts:[],denied:true}));},[user]);
  useEffect(()=>{if(!user){setProf(null);return;}return live((ok,bad)=>DB.collection("users").doc(user.uid).onSnapshot(d=>{ok();setProf(d.exists?d.data():{});},bad),()=>setProf(p=>p||{}));},[user]);
  useEffect(()=>{if(!user){setStocks([]);setStErr("");return;}return live((ok,bad)=>DB.collection("stocktakes").onSnapshot(s=>{ok();setStErr("");const l=[];s.forEach(d=>l.push({...d.data(),_id:d.id}));l.sort((x,y)=>(y.createdAt||0)-(x.createdAt||0));setStocks(l);},bad),e=>setStErr(String((e&&(e.code||e.message))||e)));},[user]);
+ useEffect(()=>{if(!user){setInRecs([]);setInErr("");return;}return live((ok,bad)=>DB.collection("inspections").onSnapshot(s=>{ok();setInErr("");const l=[];s.forEach(d=>l.push({...d.data(),_id:d.id}));setInRecs(l);},bad),e=>setInErr(String((e&&(e.code||e.message))||e)));},[user]);
  useEffect(()=>{if(!cfg||!user){setAuth(null);return;}setAuth((cfg.accounts||[]).find(x=>x.uid===user.uid)||null);},[cfg,user]);
  const t=k=>DICT[k]?.[lang]??DICT[k]?.zh??k;
  const sl=s=> lang==="zh"?s:(STLABEL[s]?.[lang]||s);
@@ -268,7 +349,7 @@ function App(){
     if(!okU(u)||String(a.p).length<6){next.push(a);continue;}
     try{const r=await createAcct(u,String(a.p),0);const y={...a,u,uid:r.uid};if(r.n)y.n=r.n;delete y.p;next.push(y);uids.add(r.uid);}catch(e){next.push(a);}}
    await CFG().set({accounts:next,uids:[...uids],superUid:cfg.superUid||user.uid},{merge:true});}finally{migRef.current=false;}})();},[isSuper,cfg,user,prof]);
- const perms=isSuper?{edit:1,add:1,transfer:1,dispose:1,photo:1,stock:1}:{...((auth&&auth.perms)||{}),stock:!(auth&&auth.perms&&auth.perms.stock===false)};
+ const perms=isSuper?{edit:1,add:1,transfer:1,dispose:1,photo:1,stock:1,inspect:1}:{...((auth&&auth.perms)||{}),stock:!(auth&&auth.perms&&auth.perms.stock===false),inspect:!(auth&&auth.perms&&auth.perms.inspect===false)};
  const who=(auth&&auth.name)||"";
  const hx=x=>{if(lang==="zh"||!x)return x;if(HX[x])return HX[x][lang]||x;let r=String(x);Object.keys(HF).forEach(k=>{r=r.split(k+" ").join(t(HF[k]).replace(" ฿","")+" ");});Object.keys(CATLABEL).forEach(k=>{r=r.split(k).join(CATLABEL[k][lang]||k);});Object.keys(STLABEL).forEach(k=>{if(r===k)r=STLABEL[k][lang]||k;});return r;};
  const dn=n=>{if(lang==="zh"||!n)return n;if(n==="超级管理员")return t("superAdmin");const m=/^子管理员(\d*)$/.exec(n);return m?t("subAdmin")+(m[1]?" "+m[1]:""):n;};
@@ -318,6 +399,7 @@ function App(){
    <div className="pb-20 sm:pb-0">
     {view==="dash"&&<Dashboard assets={assets} PAL={PAL} onGoto={gotoLedger} onOpen={open}/>}
     {view==="ledger"&&<Ledger {...{assets,depts,cats,PAL,q,setQ,fDept,setFDept,fStat,setFStat,fCat,setFCat,open,onAdd:()=>setModal("add"),onImport:()=>setModal("import"),onScan:()=>setScanOpen(true)}}/>}
+    {view==="inspect"&&<Inspect recs={inRecs} inErr={inErr} who={who} flash={flash}/>}
     {view==="stock"&&<Stocktake {...{assets,byId,stocks,stErr,depts,cats,who,open}}/>}
     {view==="transfer"&&<Transfers assets={assets} open={open}/>}
     {view==="dispose"&&<Disposal assets={assets} open={open}/>}
@@ -802,6 +884,281 @@ function StockDetail({st,assets,byId,who,open,onBack}){
  </div>;
 }
 
+/* ---------- 月度点检 ----------
+   数据：inspections/{YYYY-MM} 一个月一份记录，items[点位编号] 存结果、备注、整改、照片。
+   照片：上传到 Storage 的 inspect/{月份}/{点位编号}/，压缩后打上点位与拍摄时间水印，每个点位最多 5 张。
+   写入都用 set(...,{merge:true}) 只改动到的字段，多人同时填写不会互相覆盖。 */
+const IN_ALL=CHECKLIST.flatMap(tb=>tb.items.map(it=>({...it,table:tb.id})));
+const IN_BY=Object.fromEntries(IN_ALL.map(i=>[i.id,i]));
+const IN_MAXPH=5;
+const ymNow=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");};
+const ymdLocal=d=>{const p=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());};
+const dtLocal=d=>{const p=n=>String(n).padStart(2,"0");return ymdLocal(d)+" "+p(d.getHours())+":"+p(d.getMinutes());};
+const LT=(o,lang)=>o?(o[lang]||o.zh||""):"";
+const tfm=(s,o)=>{let r=String(s);for(const k in o)r=r.split("{"+k+"}").join(o[k]);return r;};
+function inRec(rec,id){const r=((rec||{}).items||{})[id]||{};return{status:"",note:"",naReason:"",...r,photos:r.photos||[],fix:r.fix||{},extra:r.extra||{},cond:r.cond||{}};}
+function inStats(rec,tableId){const items=tableId?CHECKLIST.find(x=>x.id===tableId).items:IN_ALL;let pass=0,fail=0,na=0,blank=0,wT=0,wP=0,photos=0;
+ for(const it of items){const r=inRec(rec,it.id);photos+=r.photos.length;if(r.status==="pass"){pass++;wT+=it.weight;wP+=it.weight;}else if(r.status==="fail"){fail++;wT+=it.weight;}else if(r.status==="na")na++;else blank++;}
+ return{total:items.length,pass,fail,na,blank,done:pass+fail+na,score:wT?Math.round(wP/wT*1000)/10:null,photos};}
+/* 所有月份里不合格、整改还没关闭的项 */
+function inOpenIssues(recs){const out=[];for(const rec of recs){for(const it of IN_ALL){const r=inRec(rec,it.id);if(r.status!=="fail"||r.fix.status==="closed")continue;out.push({it,r,month:rec._id});}}
+ return out.sort((a,b)=>a.month.localeCompare(b.month)||b.it.weight-a.it.weight);}
+/* 读照片的 EXIF 拍摄时间（相机/手机原图），读不到就用当前时间 */
+async function exifTime(file){try{const buf=await file.slice(0,131072).arrayBuffer();const v=new DataView(buf);if(v.getUint16(0)!==0xFFD8)return null;let off=2;
+ while(off<v.byteLength-4){if(v.getUint8(off)!==0xFF)break;const marker=v.getUint8(off+1),size=v.getUint16(off+2);
+  if(marker===0xE1){const base=off+4;if(v.getUint32(base)!==0x45786966){off+=2+size;continue;}const tiff=base+6;const le=v.getUint16(tiff)===0x4949;const u16=p=>v.getUint16(p,le),u32=p=>v.getUint32(p,le);const ifd0=tiff+u32(tiff+4);
+   const scan=(dir,want)=>{const n=u16(dir);for(let i=0;i<n;i++){const e=dir+2+i*12;if(u16(e)===want)return u32(e+8);}return 0;};
+   let exifPtr=scan(ifd0,0x8769),strOff=0;if(exifPtr){const sub=tiff+exifPtr;strOff=scan(sub,0x9003)||scan(sub,0x9004);}if(!strOff)strOff=scan(ifd0,0x0132);
+   if(strOff){let s="";for(let i=0;i<19;i++)s+=String.fromCharCode(v.getUint8(tiff+strOff+i));const m=s.match(/^(\d{4}):(\d{2}):(\d{2}) (\d{2}):(\d{2}):(\d{2})/);if(m)return new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+m[6]);}
+   return null;}
+  if(marker===0xDA)break;off+=2+size;}}catch(e){}return null;}
+/* 压缩到长边 1600，底部加半透明水印条 */
+function inStamp(file,lines){return new Promise(res=>{const url=URL.createObjectURL(file);const img=new Image();
+ img.onload=()=>{const sc=Math.min(1,1600/Math.max(img.width,img.height));const cv=document.createElement("canvas");cv.width=Math.round(img.width*sc);cv.height=Math.round(img.height*sc);const g=cv.getContext("2d");g.drawImage(img,0,0,cv.width,cv.height);
+  const fs=Math.max(14,Math.round(cv.width/44)),pad=Math.round(fs*.6),lh=Math.round(fs*1.35),h=lh*lines.length+pad*2;g.fillStyle="rgba(0,0,0,.55)";g.fillRect(0,cv.height-h,cv.width,h);
+  g.fillStyle="#fff";g.font=fs+'px "Noto Sans SC","Noto Sans Thai",sans-serif';g.textBaseline="top";lines.forEach((s,i)=>g.fillText(s,pad,cv.height-h+pad+i*lh,cv.width-pad*2));
+  URL.revokeObjectURL(url);cv.toBlob(b=>res(b),"image/jpeg",0.82);};
+ img.onerror=()=>{URL.revokeObjectURL(url);res(null);};img.src=url;});}
+async function inUpload(month,it,file,who){const tm=(await exifTime(file))||new Date();const at=dtLocal(tm);
+ const blob=await inStamp(file,[it.id+"  "+LT(it.item,"zh")+" · "+LT(it.area,"zh"),at+(who?"  "+who:"")]);if(!blob)throw new Error("image");
+ const ref=ST.ref("inspect/"+month+"/"+it.id+"/"+Date.now()+"_"+Math.random().toString(36).slice(2,7)+".jpg");await ref.put(blob,{contentType:"image/jpeg"});
+ return{url:await ref.getDownloadURL(),at,by:who||""};}
+
+/* 输入框：本地编辑，失焦时才写入（避免每敲一个字就写一次数据库） */
+function TxtIn({v,on,type="text",ph,area,dis,bad,cls}){const[x,setX]=useState(v??"");const foc=useRef(false);
+ useEffect(()=>{if(!foc.current)setX(v??"");},[v]);
+ const commit=()=>{foc.current=false;if(String(x)!==String(v??""))on(x);};
+ const st={...inp,...(bad?{borderColor:"#B04A3F",color:"#B04A3F"}:{}),background:dis?"#FAF9F6":"#fff"};
+ const P={value:x,disabled:dis,placeholder:ph,onFocus:()=>{foc.current=true;},onBlur:commit,style:st};
+ if(area)return <textarea {...P} rows={3} onChange={e=>setX(e.target.value)} className="w-full rounded-md px-2.5 py-1.5 text-[13px] outline-none focus:border-stone-400 resize-y"/>;
+ if(type==="date")return <input type="date" {...P} onChange={e=>{setX(e.target.value);on(e.target.value);}} className={cls||I}/>;
+ return <input type={type} step={type==="number"?"0.1":undefined} {...P} onChange={e=>setX(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")e.target.blur();}} className={cls||I}/>;}
+function Lbl({children}){return <span style={{color:SUB}} className="text-[11px] block mb-1">{children}</span>;}
+function Tag({c,children}){const C={r:["#B04A3F","#F6E9E7"],a:["#94701F","#F5EEDF"],g:["#4B7A5A","#EAF1EC"],b:["#2F4A6B","#E7EDF4"]}[c]||["#6B6F7A","#EEEFF1"];return <span className="inline-block px-1.5 py-[3px] rounded text-[10.5px] leading-none mr-1 mb-1" style={{color:C[0],background:C[1]}}>{children}</span>;}
+const IN_SC={pass:"#4B7A5A",fail:"#B04A3F",na:"#94701F"};
+
+function Inspect({recs,inErr,who,flash}){
+ const {t,lang,perms}=useL();
+ const [month,setMonth]=useState(ymNow()); const [sub,setSub]=useState("home"); const [tb,setTb]=useState(CHECKLIST[0].id); const [jump,setJump]=useState(null);
+ const rec=recs.find(r=>r._id===month)||null;
+ const can=!!perms.inspect;
+ const FV=firebase.firestore.FieldValue;
+ function save(m,obj){return DB.collection("inspections").doc(m).set({month:m,...obj,updatedAt:Date.now(),updatedBy:who},{merge:true}).catch(e=>flash(t("inSaveFail")+"："+((e&&(e.code||e.message))||e)));}
+ /* 第一次填写时自动带出巡检日期和巡检人 */
+ function autoHead(m,r){const h={};if(!(r&&r.date))h.date=ymdLocal(new Date());if(!(r&&r.inspector)&&who)h.inspector=who;return h;}
+ function setItem(id,fields){save(month,{...autoHead(month,rec),items:{[id]:fields}});}
+ function goItem(m,id){const it=IN_BY[id];setMonth(m);setTb(it.table);setSub("entry");setJump(id);}
+ useEffect(()=>{if(sub!=="entry"||!jump)return;const tm=setTimeout(()=>{const el=document.getElementById("in-"+jump);if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.animate&&el.animate([{boxShadow:"0 0 0 3px #2F4A6B"},{boxShadow:"0 0 0 0 transparent"}],{duration:1600});}setJump(null);},120);return()=>clearTimeout(tm);},[sub,jump,tb]);
+ const SUBS=[["home",t("inOverview")],["entry",t("inEntry")],["report",t("inReport")]];
+ return <div className="max-w-[1080px] mx-auto px-4 sm:px-6 lg:px-10 py-8">
+  <div className="flex items-end justify-between gap-3 flex-wrap no-print"><H title={t("inspect")} en="Monthly inspection"/>
+   <label className="flex items-center gap-2 text-[12px]" style={{color:SUB}}>{t("inMonth")}<input type="month" value={month} max={ymNow()} onChange={e=>e.target.value&&setMonth(e.target.value)} style={inp} className="rounded-md px-2 h-8 text-[13px] outline-none" /></label></div>
+  <div className="flex rounded-md overflow-hidden mt-4 w-fit no-print" style={{border:`1px solid ${LINE}`}}>{SUBS.map(([k,lb])=><button key={k} onClick={()=>setSub(k)} style={{background:sub===k?AI:"#fff",color:sub===k?"#fff":INK}} className="h-8 px-4 text-[12.5px]">{lb}</button>)}</div>
+  {inErr&&<div role="alert" className="mt-4 rounded-lg px-4 py-3 text-[12.5px] no-print" style={{background:"#F6E9E7",color:"#8E3A31"}}>{t("inErrLoad")}<span className="opacity-70">（{inErr}）</span></div>}
+  {sub==="home"&&<InHome {...{recs,rec,month,can,save,setMonth,goItem}} onTable={id=>{setTb(id);setSub("entry");}}/>}
+  {sub==="entry"&&<InEntry {...{rec,month,tb,setTb,can,save,setItem,who,flash}}/>}
+  {sub==="report"&&<InReport {...{rec,month,tb,setTb}}/>}
+ </div>;
+}
+
+function InHome({recs,rec,month,can,save,setMonth,goItem,onTable}){
+ const {t,lang,dn}=useL();
+ const s=inStats(rec,null); const issues=useMemo(()=>inOpenIssues(recs),[recs]); const now=new Date(); const td=ymdLocal(now);
+ const hist=[...recs].sort((a,b)=>b._id.localeCompare(a._id));
+ return <div>
+  <div style={{color:SUB}} className="text-[12px] mt-4">{month}{s.done===0?" · "+t("inEmpty"):""}</div>
+  <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 mt-3">
+   <Kpi n={s.total} l={t("inItems")}/>
+   <Kpi n={s.pass} l={t("inPass")} c="#4B7A5A"/>
+   <Kpi n={s.fail} l={t("inFail")} c="#B04A3F"/>
+   <Kpi n={s.na+s.blank} l={t("inNA")} c="#B08A3F"/>
+   <Kpi n={s.score==null?"—":s.score+"%"} l={t("inScore")} c={AI}/>
+  </div>
+  <div className="grid sm:grid-cols-3 gap-3 mt-3">{CHECKLIST.map(tbl=>{const st=inStats(rec,tbl.id);const pct=Math.round(st.done/st.total*100);return <button key={tbl.id} onClick={()=>onTable(tbl.id)} style={{background:"#fff",border:`1px solid ${LINE}`}} className="rounded-lg p-4 text-left hover:border-stone-300">
+   <div className="flex items-baseline justify-between gap-2"><span className="text-[14px] font-medium">{LT(tbl.name,lang)}</span><span className="text-[20px] font-medium tabular-nums" style={{color:AI}}>{st.score==null?"—":st.score+"%"}</span></div>
+   <div style={{color:SUB}} className="text-[11.5px] mt-1 tabular-nums">{t("inProgress")} {st.done}/{st.total} · {st.photos} {t("inPhotos")}</div>
+   <div className="mt-2"><Bar pct={pct}/></div>
+   <div className="mt-2.5"><Tag c="g">{t("inPass")} {st.pass}</Tag><Tag c="r">{t("inFail")} {st.fail}</Tag><Tag c="a">{t("inNA")} {st.na+st.blank}</Tag></div>
+  </button>;})}</div>
+
+  <div className="flex items-baseline gap-2 mt-7"><span className="text-[14px] font-medium">{t("inIssues")}</span><span style={{color:SUB}} className="text-[12px] tabular-nums">{issues.length||""}</span></div>
+  <div className="mt-2.5 space-y-2">
+   {issues.length===0&&<Card><div className="text-[13px]">{t("inIssuesNone")}</div></Card>}
+   {issues.map(o=>{const crit=o.it.weight===3;const age=Math.max(0,Math.round((now-new Date((o.r.at||o.month+"-01").slice(0,10)+"T00:00:00"))/86400000));const over=o.r.fix.due&&o.r.fix.due<td;
+    return <div key={o.month+o.it.id} style={{background:"#fff",border:`1px solid ${LINE}`,borderLeft:`3px solid ${crit?"#B04A3F":"#B08A3F"}`}} className="rounded-lg px-4 py-3 flex gap-3 items-start flex-wrap">
+     <button onClick={()=>goItem(o.month,o.it.id)} className="flex-1 min-w-[220px] text-left">
+      <div className="text-[13px]">{LT(o.it.item,lang)} <span style={{color:SUB}}>· {LT(o.it.area,lang)}</span></div>
+      <div style={{color:SUB}} className="text-[12px] mt-0.5">{o.r.fix.desc||o.r.note||LT(o.it.std,lang).split("\n")[0]}</div>
+      <div className="mt-1.5">{crit&&<Tag c="r">{t("inKey")}</Tag>}<Tag>{o.it.id}</Tag>{o.month!==month&&<Tag c="a">{tfm(t("inFrom"),{m:o.month})}</Tag>}{o.r.fix.owner&&<Tag c="b">{o.r.fix.owner}</Tag>}{o.r.fix.due&&<Tag c={over?"r":""}>{t("fxDue")} {o.r.fix.due}{over?" · "+t("inOverdue"):""}</Tag>}</div>
+     </button>
+     <div className="flex flex-col items-end gap-1.5 shrink-0">
+      <span className="text-[11.5px] tabular-nums" style={{color:age>45?"#B04A3F":SUB}}>{tfm(t("inDaysOpen"),{n:age})}</span>
+      <select disabled={!can} value={o.r.fix.status||"open"} onChange={e=>save(o.month,{items:{[o.it.id]:{fix:{status:e.target.value,...(e.target.value==="closed"?{closedAt:dtLocal(new Date())}:{})}}}})} style={inp} className="rounded-md px-2 h-8 text-[12px] outline-none bg-white">
+       {["open","doing","closed"].map(k=><option key={k} value={k}>{t("fx_"+k)}</option>)}</select>
+     </div>
+    </div>;})}
+  </div>
+
+  <div className="text-[14px] font-medium mt-7">{t("inHeader")}</div>
+  <Card className="mt-2.5"><div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+   <label><Lbl>{t("inDate")}</Lbl><TxtIn type="date" v={rec&&rec.date} dis={!can} on={v=>save(month,{date:v})}/></label>
+   <label><Lbl>{t("inInspector")}</Lbl><TxtIn v={rec&&rec.inspector} dis={!can} ph="—" on={v=>save(month,{inspector:v})}/></label>
+   <label><Lbl>{t("dept")}</Lbl><TxtIn v={rec&&rec.dept} dis={!can} ph="—" on={v=>save(month,{dept:v})}/></label>
+   <label><Lbl>{t("inSign")}</Lbl><TxtIn v={rec&&rec.sign} dis={!can} ph="—" on={v=>save(month,{sign:v})}/></label>
+  </div><div style={{color:SUB}} className="text-[11.5px] mt-2.5">{t("inHeaderHint")}</div></Card>
+
+  {hist.length>0&&<React.Fragment><div className="text-[14px] font-medium mt-7">{t("inHistory")}</div>
+   <div style={{background:"#fff",border:`1px solid ${LINE}`}} className="rounded-lg overflow-hidden mt-2.5">{hist.map(r=>{const st=inStats(r,null);return <button key={r._id} onClick={()=>setMonth(r._id)} style={{borderBottom:`1px solid ${LINE}`,background:r._id===month?"#F6F5F0":"#fff"}} className="w-full px-4 py-2.5 flex items-center gap-3 text-left hover:bg-stone-50 flex-wrap">
+    <span className="tabular-nums w-[70px] font-medium">{r._id}</span>
+    <span className="tabular-nums text-[12px]" style={{color:SUB}}>{t("inProgress")} {st.done}/{st.total}</span>
+    <span className="tabular-nums text-[12px]"><span style={{color:"#4B7A5A"}}>{st.pass}</span> / <span style={{color:"#B04A3F"}}>{st.fail}</span></span>
+    <span className="text-[12px] truncate" style={{color:SUB}}>{r.inspector?dn(r.inspector):""}</span>
+    <span className="ml-auto tabular-nums text-[13px]" style={{color:AI}}>{st.score==null?"—":st.score+"%"}</span>
+   </button>;})}</div></React.Fragment>}
+ </div>;
+}
+
+function InEntry({rec,month,tb,setTb,can,save,setItem,who,flash}){
+ const {t,lang}=useL();
+ const tbl=CHECKLIST.find(x=>x.id===tb); const st=inStats(rec,tb);
+ const [busy,setBusy]=useState({}); const [cam,setCam]=useState(null); const [zoom,setZoom]=useState(null); const [only,setOnly]=useState("");
+ const FV=firebase.firestore.FieldValue;
+ function upload(it,files){const have=inRec(rec,it.id).photos.length+(busy[it.id]||0);const room=Math.max(0,IN_MAXPH-have);const list=[...files].slice(0,room);
+  if(files.length>room)flash(tfm(t("inPhOver"),{n:files.length-room}));
+  list.forEach(async f=>{setBusy(b=>({...b,[it.id]:(b[it.id]||0)+1}));
+   try{const p=await inUpload(month,it,f,who);await save(month,{items:{[it.id]:{photos:FV.arrayUnion(p)}}});}
+   catch(e){flash(t("inUpFail")+"："+((e&&(e.code||e.message))||e));}
+   setBusy(b=>({...b,[it.id]:Math.max(0,(b[it.id]||1)-1)}));});}
+ function delPhoto(it,p){if(!confirm(t("inDelPhoto")))return;save(month,{items:{[it.id]:{photos:FV.arrayRemove(p)}}});try{ST.refFromURL(p.url).delete().catch(()=>{});}catch(e){}}
+ function autoSum(){const fails=tbl.items.filter(it=>inRec(rec,it.id).status==="fail").map(it=>LT(it.item,lang)).join(lang==="zh"?"、":", ");const sc=st.score==null?"—":st.score;
+  let s=lang==="zh"?`本次检查 ${st.total} 项，合格 ${st.pass} 项，不合格 ${st.fail} 项，未检查 ${st.na+st.blank} 项，加权合格率 ${sc}%。`:lang==="en"?`${st.total} items checked: ${st.pass} pass, ${st.fail} fail, ${st.na+st.blank} not checked. Weighted score ${sc}%.`:`ตรวจ ${st.total} รายการ ผ่าน ${st.pass} ไม่ผ่าน ${st.fail} ยังไม่ตรวจ ${st.na+st.blank} คะแนนถ่วงน้ำหนัก ${sc}%`;
+  if(fails)s+=lang==="zh"?`不合格项：${fails}。`:lang==="en"?` Failed: ${fails}.`:` ไม่ผ่าน: ${fails}`;
+  save(month,{summaries:{[tb]:s}});}
+ const items=tbl.items.filter(it=>{const r=inRec(rec,it.id);return !only||(only==="todo"?!r.status:r.status===only);});
+ let lastArea="";
+ return <div>
+  <div className="flex items-center gap-2 flex-wrap mt-4">
+   {CHECKLIST.map(x=>{const s2=inStats(rec,x.id);return <button key={x.id} onClick={()=>setTb(x.id)} style={{background:tb===x.id?INK:"#fff",color:tb===x.id?"#fff":INK,border:`1px solid ${tb===x.id?INK:LINE}`}} className="h-8 px-3 rounded-full text-[12.5px] tabular-nums">{LT(x.name,lang)} <span className="opacity-60">{s2.done}/{s2.total}</span></button>;})}
+   <select value={only} onChange={e=>setOnly(e.target.value)} style={inp} className="ml-auto rounded-md px-2 h-8 text-[12px] outline-none bg-white"><option value="">{t("inAll")}</option><option value="todo">{t("inTodo")}</option><option value="fail">{t("inFail")}</option><option value="pass">{t("inPass")}</option><option value="na">{t("v_na")}</option></select>
+  </div>
+  <div style={{color:SUB}} className="text-[12px] mt-2.5 tabular-nums">{month} · {LT(tbl.title,lang)} · {t("inPass")} {st.pass} / {t("inFail")} {st.fail} / {t("inNA")} {st.na+st.blank}</div>
+  <div className="mt-2">
+   {items.map(it=>{const r=inRec(rec,it.id);const a=LT(it.area,lang);const head=a!==lastArea;lastArea=a;return <React.Fragment key={it.id}>
+    {head&&<div style={{color:SUB,letterSpacing:".08em"}} className="text-[11.5px] mt-5 mb-2">{a}</div>}
+    <InRow {...{it,r,can,who,setItem,up:busy[it.id]||0}} onUpload={f=>upload(it,f)} onCam={()=>setCam(it)} onDel={p=>delPhoto(it,p)} onZoom={i=>setZoom({list:r.photos.map(p=>p.url),i})}/>
+   </React.Fragment>;})}
+   {items.length===0&&<Card className="mt-3"><div className="text-center py-6" style={{color:SUB}}>—</div></Card>}
+  </div>
+  <Card className="mt-5"><Lbl>{t("inSummary")} · {LT(tbl.name,lang)}</Lbl>
+   <TxtIn area v={((rec&&rec.summaries)||{})[tb]} dis={!can} on={v=>save(month,{summaries:{[tb]:v}})}/>
+   {can&&<button onClick={autoSum} style={{border:`1px solid ${LINE}`}} className="mt-2 h-8 px-3 rounded-md text-[12px] hover:bg-stone-50">{t("inAutoSum")}</button>}
+  </Card>
+  {cam&&<Camera onClose={()=>setCam(null)} onCapture={b=>upload(cam,[b])}/>}
+  {zoom&&<div className="fixed inset-0 z-[75] flex items-center justify-center" style={{background:"rgba(0,0,0,.88)"}} onClick={()=>setZoom(null)}>
+   <img src={zoom.list[zoom.i]} onClick={e=>e.stopPropagation()} style={{maxWidth:"92vw",maxHeight:"86vh",objectFit:"contain"}}/>
+   <button onClick={()=>setZoom(null)} className="absolute top-3 right-3 text-white p-2"><Svg n="x" s={22}/></button>
+   {zoom.list.length>1&&<React.Fragment>
+    <button onClick={e=>{e.stopPropagation();setZoom(z=>({...z,i:(z.i-1+z.list.length)%z.list.length}));}} className="absolute left-2 top-1/2 -translate-y-1/2 text-white px-3 py-4 text-[28px] leading-none">‹</button>
+    <button onClick={e=>{e.stopPropagation();setZoom(z=>({...z,i:(z.i+1)%z.list.length}));}} className="absolute right-2 top-1/2 -translate-y-1/2 text-white px-3 py-4 text-[28px] leading-none">›</button>
+    <div className="absolute bottom-5 left-1/2 -translate-x-1/2 text-white/85 text-[12px]">{zoom.i+1} / {zoom.list.length}</div></React.Fragment>}
+  </div>}
+ </div>;
+}
+
+function InRow({it,r,can,who,setItem,up,onUpload,onCam,onDel,onZoom}){
+ const {t,lang}=useL(); const fileRef=useRef();
+ const n=r.photos.length, full=n+up>=IN_MAXPH, short=n>0&&n<it.expect;
+ const setSt=v=>setItem(it.id,{status:r.status===v?"":v,by:who||"",at:dtLocal(new Date())});
+ const cBad=r.extra.chill!==""&&r.extra.chill!=null&&(+r.extra.chill<0||+r.extra.chill>4), fBad=r.extra.freeze!==""&&r.extra.freeze!=null&&+r.extra.freeze>-18;
+ const btn={border:`1px solid ${LINE}`};
+ return <div id={"in-"+it.id} style={{background:"#fff",border:`1px solid ${r.status==="fail"?"#E3B9B3":LINE}`}} className="rounded-lg p-3 sm:p-4 mb-2">
+  <div className="flex gap-3 flex-wrap sm:flex-nowrap">
+   <div className="w-6 shrink-0 text-[12px] tabular-nums pt-0.5" style={{color:SUB}}>{it.no}</div>
+   <div className="flex-1 min-w-[200px]">
+    <div className="text-[13.5px] font-medium">{LT(it.item,lang)}</div>
+    <div style={{color:"#6E6B62"}} className="text-[12px] mt-0.5 whitespace-pre-line">{LT(it.std,lang)}</div>
+    <div className="mt-1.5">{it.weight===3&&<Tag c="r">{t("inKey")}</Tag>}{it.night&&<Tag c="a">{t("inNight")}</Tag>}{it.outdoor&&<Tag>{t("inOutdoor")}</Tag>}<Tag>{LT(it.method,lang)}</Tag></div>
+   </div>
+   <div className="flex rounded-md overflow-hidden h-8 shrink-0 self-start" style={btn}>
+    {["pass","fail","na"].map(v=>{const on=r.status===v;return <button key={v} disabled={!can} onClick={()=>setSt(v)} style={{background:on?IN_SC[v]:"#fff",color:on?"#fff":INK,borderLeft:v!=="pass"?`1px solid ${LINE}`:"none"}} className="px-3 text-[12px] disabled:cursor-default">{t("v_"+v)}</button>;})}
+   </div>
+  </div>
+  <div className="sm:pl-9 mt-3 flex items-center gap-2 flex-wrap">
+   {r.photos.map((p,i)=><div key={p.url} className="relative w-16 h-16 rounded-md overflow-hidden shrink-0" style={btn}><img src={p.url} onClick={()=>onZoom(i)} title={p.at+(p.by?" · "+p.by:"")} className="w-full h-full object-cover cursor-zoom-in"/>{can&&<button onClick={()=>onDel(p)} aria-label={t("del")} className="absolute top-0.5 right-0.5 p-0.5 rounded bg-white/90 hover:bg-white"><Svg n="x" s={11}/></button>}</div>)}
+   {Array.from({length:up}).map((_,i)=><div key={"u"+i} className="w-16 h-16 rounded-md flex items-center justify-center text-[10.5px] shrink-0" style={{...btn,color:AI,background:"#F6F5F0"}}>{t("saving")}</div>)}
+   {can&&!full&&<React.Fragment>
+    <button onClick={onCam} style={btn} className="h-8 px-2.5 rounded-md text-[12px] flex items-center gap-1 hover:bg-stone-50"><Svg n="camera" s={13}/>{t("takePhoto")}</button>
+    <button onClick={()=>fileRef.current.click()} style={btn} className="h-8 px-2.5 rounded-md text-[12px] flex items-center gap-1 hover:bg-stone-50"><Svg n="image" s={13}/>{t("addPhotos")}</button>
+    <input ref={fileRef} type="file" accept="image/*" multiple className="hidden" onChange={e=>{if(e.target.files.length)onUpload(e.target.files);e.target.value="";}}/>
+   </React.Fragment>}
+   <span className="text-[11.5px] tabular-nums" style={{color:short?"#94701F":SUB}}>{n+up>=IN_MAXPH?t("inPhFull"):n===0?t("inPhNone")+" · "+tfm(t("inPhExpect"),{n:it.expect}):tfm(t("inPhShort"),{n:it.expect,c:n})}</span>
+  </div>
+  {(r.status||r.note||it.extra||it.night||it.outdoor)&&<div className="sm:pl-9 mt-3 grid grid-cols-2 lg:grid-cols-4 gap-3">
+   {it.extra==="expiry"&&<label><Lbl>{t("inExpiry")}</Lbl><TxtIn type="date" v={r.extra.expiry} dis={!can} on={v=>setItem(it.id,{extra:{expiry:v}})}/></label>}
+   {it.extra==="temp"&&<React.Fragment>
+    <label><Lbl>{t("inChill")}</Lbl><TxtIn type="number" v={r.extra.chill} bad={cBad} dis={!can} on={v=>setItem(it.id,{extra:{chill:v}})}/></label>
+    <label><Lbl>{t("inFreeze")}</Lbl><TxtIn type="number" v={r.extra.freeze} bad={fBad} dis={!can} on={v=>setItem(it.id,{extra:{freeze:v}})}/></label></React.Fragment>}
+   {(it.outdoor||it.night)&&<label><Lbl>{t("inTime")}</Lbl><select disabled={!can} value={r.cond.time||""} onChange={e=>setItem(it.id,{cond:{time:e.target.value}})} style={inp} className={I+" bg-white"}><option value=""></option><option value="day">{t("inDay")}</option><option value="night">{t("inNightT")}</option></select></label>}
+   {it.outdoor&&<label><Lbl>{t("inWeather")}</Lbl><select disabled={!can} value={r.cond.weather||""} onChange={e=>setItem(it.id,{cond:{weather:e.target.value}})} style={inp} className={I+" bg-white"}><option value=""></option><option value="clear">{t("wClear")}</option><option value="cloud">{t("wCloud")}</option><option value="rain">{t("wRain")}</option></select></label>}
+   <label className="col-span-2"><Lbl>{t("note")}</Lbl><TxtIn v={r.note} dis={!can} on={v=>setItem(it.id,{note:v})}/></label>
+   {r.status==="na"&&<label className="col-span-2"><Lbl>{t("inNaReason")}</Lbl><TxtIn v={r.naReason} bad={!r.naReason} dis={!can} on={v=>setItem(it.id,{naReason:v})}/></label>}
+  </div>}
+  {r.status==="fail"&&<div className="sm:ml-9 mt-3 rounded-md p-3" style={{background:"#FBF3F1"}}>
+   <label className="block"><Lbl>{t("fxDesc")}</Lbl><TxtIn v={r.fix.desc} dis={!can} on={v=>setItem(it.id,{fix:{desc:v}})}/></label>
+   <div className="grid grid-cols-3 gap-3 mt-2.5">
+    <label><Lbl>{t("fxOwner")}</Lbl><TxtIn v={r.fix.owner} dis={!can} on={v=>setItem(it.id,{fix:{owner:v}})}/></label>
+    <label><Lbl>{t("fxDue")}</Lbl><TxtIn type="date" v={r.fix.due} dis={!can} on={v=>setItem(it.id,{fix:{due:v}})}/></label>
+    <label><Lbl>{t("status")}</Lbl><select disabled={!can} value={r.fix.status||"open"} onChange={e=>setItem(it.id,{fix:{status:e.target.value,...(e.target.value==="closed"?{closedAt:dtLocal(new Date())}:{})}})} style={inp} className={I+" bg-white"}>{["open","doing","closed"].map(k=><option key={k} value={k}>{t("fx_"+k)}</option>)}</select></label>
+   </div>
+  </div>}
+  {r.by&&<div className="sm:pl-9 mt-2 text-[11px]" style={{color:SUB}}>{r.by} · {r.at}</div>}
+ </div>;
+}
+
+function InReport({rec,month,tb,setTb}){
+ const {t,lang}=useL(); const [ph,setPh]=useState(true);
+ const tbl=CHECKLIST.find(x=>x.id===tb); const st=inStats(rec,tb); const R=rec||{};
+ const remark=(it,r)=>{const out=[];if(r.note)out.push(r.note);if(r.status==="na"&&r.naReason)out.push("("+t("v_na")+") "+r.naReason);
+  if(r.status==="fail"){const b=[r.fix.desc,r.fix.owner,r.fix.due].filter(Boolean).join(" · ");if(b)out.push(b);}
+  if(it.extra==="temp"){if(r.extra.chill!=null&&r.extra.chill!=="")out.push(t("inChill")+" "+r.extra.chill);if(r.extra.freeze!=null&&r.extra.freeze!=="")out.push(t("inFreeze")+" "+r.extra.freeze);}
+  if(it.extra==="expiry"&&r.extra.expiry)out.push(t("inExpiry")+" "+r.extra.expiry);return out.join(" / ");};
+ const fails=tbl.items.filter(it=>inRec(rec,it.id).status==="fail");
+ function exportX(){const head=["月份","点检表","序号","编号","区域","检查项目","检查标准","结果","照片数","备注","未检查原因","问题描述","整改责任人","整改期限","整改状态","填写人","填写时间"];
+  const RES={pass:"合格",fail:"不合格",na:"未检查"},FX={open:"待整改",doing:"整改中",closed:"已关闭"};
+  const rows=IN_ALL.map(it=>{const r=inRec(rec,it.id);return[month,LT(CHECKLIST.find(x=>x.id===it.table).name,"zh"),it.no,it.id,LT(it.area,"zh"),LT(it.item,"zh"),LT(it.std,"zh"),RES[r.status]||"",r.photos.length,r.note,r.naReason,r.fix.desc||"",r.fix.owner||"",r.fix.due||"",r.status==="fail"?FX[r.fix.status||"open"]:"",r.by||"",r.at||""];});
+  saveXlsx([head,...rows],"inspection","GAMBOL_inspection_"+month+".xlsx",[8,10,5,12,12,18,30,7,6,20,16,20,12,11,9,10,16]);}
+ const th="border border-black px-1.5 py-1 text-left font-medium", td="border border-black px-1.5 py-1 align-top";
+ return <div>
+  <style>{`@media print{@page{size:A4 landscape;margin:8mm}body *{visibility:hidden!important}.in-print,.in-print *{visibility:visible!important}.in-print{position:absolute;left:0;top:0;width:100%}}`}</style>
+  <div className="flex items-center gap-2 flex-wrap mt-4 no-print">
+   {CHECKLIST.map(x=><button key={x.id} onClick={()=>setTb(x.id)} style={{background:tb===x.id?INK:"#fff",color:tb===x.id?"#fff":INK,border:`1px solid ${tb===x.id?INK:LINE}`}} className="h-8 px-3 rounded-full text-[12.5px]">{LT(x.name,lang)}</button>)}
+   <label className="flex items-center gap-1.5 text-[12px] ml-2"><input type="checkbox" checked={ph} onChange={e=>setPh(e.target.checked)}/>{t("inRptPhotos")}</label>
+   <div className="ml-auto flex gap-2">
+    <button onClick={exportX} style={{border:`1px solid ${LINE}`,background:"#fff"}} className="h-9 px-3 rounded-md flex items-center gap-1.5 text-[12.5px] hover:bg-stone-50"><Svg n="download" s={14}/>{t("exp")}</button>
+    <button onClick={()=>window.print()} style={{background:AI}} className="h-9 px-4 rounded-md text-white flex items-center gap-1.5 text-[12.5px]"><Svg n="printer" s={14}/>{t("inPrint")}</button></div>
+  </div>
+  <div style={{color:SUB}} className="text-[11.5px] mt-2 no-print">{t("inRptSub")}</div>
+  <div className="in-print mt-4 bg-white text-black p-5 rounded-lg overflow-x-auto" style={{border:`1px solid ${LINE}`}}>
+   <div className="text-center text-[17px] font-medium">{LT(tbl.title,lang)}</div>
+   <div className="text-center text-[12px] mt-1">{month} · {t("inScore")} {st.score==null?"—":st.score+"%"}</div>
+   <div className="grid grid-cols-4 gap-2 text-[12px] mt-3 mb-3">
+    <div><span style={{color:SUB}}>{t("inDate")}：</span>{R.date||""}</div><div><span style={{color:SUB}}>{t("inInspector")}：</span>{R.inspector||""}</div>
+    <div><span style={{color:SUB}}>{t("dept")}：</span>{R.dept||""}</div><div><span style={{color:SUB}}>{t("inPass")}/{t("inFail")}/{t("inNA")}：</span>{st.pass} / {st.fail} / {st.na+st.blank}</div></div>
+   <table className="w-full text-[11px] border-collapse" style={{minWidth:760}}>
+    <thead><tr><th className={th}>{t("inCNo")}</th><th className={th}>{t("inCArea")}</th><th className={th}>{t("inCItem")}</th><th className={th}>{t("inCMethod")}</th><th className={th}>{t("inCStd")}</th><th className={th+" text-center"}>{t("inCYes")}</th><th className={th+" text-center"}>{t("inCNo2")}</th>{ph&&<th className={th}>{t("inPhotos")}</th>}<th className={th}>{t("inCRemark")}</th></tr></thead>
+    <tbody>{tbl.items.map(it=>{const r=inRec(rec,it.id);return <tr key={it.id} style={{breakInside:"avoid"}}>
+     <td className={td+" text-center"}>{it.no}</td><td className={td}>{LT(it.area,lang)}</td><td className={td}>{LT(it.item,lang)}</td><td className={td}>{LT(it.method,lang)}</td><td className={td+" whitespace-pre-line"} style={{maxWidth:230}}>{LT(it.std,lang)}</td>
+     <td className={td+" text-center"}>{r.status==="pass"?"✓":""}</td><td className={td+" text-center"}>{r.status==="fail"?"✓":""}</td>
+     {ph&&<td className={td}><div className="flex gap-1 flex-wrap" style={{maxWidth:180}}>{r.photos.slice(0,4).map(p=><img key={p.url} src={p.url} style={{width:56,height:42,objectFit:"cover"}}/>)}</div></td>}
+     <td className={td} style={{maxWidth:200}}>{remark(it,r)}</td></tr>;})}</tbody>
+   </table>
+   <div className="border border-black p-2 mt-3 text-[11.5px] whitespace-pre-line"><b className="font-medium">{t("inSummary")}：</b>{((R.summaries)||{})[tb]||t("inNone")}</div>
+   <div className="border border-black p-2 mt-2 text-[11.5px] whitespace-pre-line"><b className="font-medium">{t("inCorr")}：</b>{fails.length?"\n"+fails.map(it=>{const f=inRec(rec,it.id).fix;return "· "+LT(it.item,lang)+"（"+it.id+"）"+[f.desc,f.owner,f.due].filter(Boolean).join(" · ");}).join("\n"):t("inNone")}</div>
+   <div className="text-right text-[12px] mt-5">{t("inSignR")}：<span className="inline-block min-w-[140px] border-b border-black text-center">{R.sign||R.inspector||""}</span></div>
+  </div>
+ </div>;
+}
+
 /* ---------- 批量导入 ---------- */
 function ImportModal({existing,onClose,onImport}){
  const {t,nm}=useL(); const ref=useRef(); const [res,setRes]=useState(null); const [msg,setMsg]=useState(""); const [busy,setBusy]=useState(false); const [done,setDone]=useState(0);
@@ -872,10 +1229,10 @@ function PermPanel({cfg,me,onClose,onSaved}){
  const {t}=useL();
  const [list,setList]=useState(()=>(cfg.accounts||[]).map(a=>{const x={...a,np:"",legacy:!a.uid&&!!a.p};delete x.p;return x;}));
  const [busy,setBusy]=useState(false),[err,setErr]=useState("");
- const pk=[["edit",t("aEdit")],["add",t("add")],["transfer",t("aTransfer")],["dispose",t("aDispose")],["photo",t("photos")],["stock",t("stock")]];
+ const pk=[["edit",t("aEdit")],["add",t("add")],["transfer",t("aTransfer")],["dispose",t("aDispose")],["photo",t("photos")],["stock",t("stock")],["inspect",t("inspect")]];
  const upd=(i,f)=>setList(l=>l.map((a,j)=>j===i?{...a,...f}:a));
  const updP=(i,k,v)=>setList(l=>l.map((a,j)=>j===i?{...a,perms:{...a.perms,[k]:v}}:a));
- const addSub=()=>setList(l=>[...l,{u:"",np:"",role:"sub",name:"子管理员"+l.length,perms:{edit:true,add:true,transfer:true,dispose:true,photo:true,stock:true}}]);
+ const addSub=()=>setList(l=>[...l,{u:"",np:"",role:"sub",name:"子管理员"+l.length,perms:{edit:true,add:true,transfer:true,dispose:true,photo:true,stock:true,inspect:true}}]);
  const del=i=>setList(l=>l.filter((_,j)=>j!==i));
  async function save(){setErr("");const seen=new Set();
   for(const a of list){const u=normU(a.u);if(!okU(u))return setErr(t("userRule")+" "+(a.u||"—"));if(seen.has(u))return setErr(t("userDup")+u);seen.add(u);
@@ -907,7 +1264,7 @@ function PermPanel({cfg,me,onClose,onSaved}){
        {!(isSup&&a.uid===me)&&<label style={{color:SUB}} className="text-[11px] flex items-center gap-1">{a.uid?t("resetPwd"):t("initPwd")}<input type="text" autoComplete="off" value={a.np||""} onChange={e=>upd(i,{np:e.target.value})} placeholder={a.uid?t("resetPh"):""} style={box} className="rounded px-2 h-7 text-[12px] w-32 outline-none"/></label>}
      </div>
      {!isSup&&<div className="flex flex-wrap gap-3 mt-2">
-       {pk.map(([k,lb])=><label key={k} className="flex items-center gap-1 text-[12px]"><input type="checkbox" checked={k==="stock"?!(a.perms&&a.perms.stock===false):!!(a.perms&&a.perms[k])} onChange={e=>updP(i,k,e.target.checked)}/>{lb}</label>)}
+       {pk.map(([k,lb])=><label key={k} className="flex items-center gap-1 text-[12px]"><input type="checkbox" checked={k==="stock"||k==="inspect"?!(a.perms&&a.perms[k]===false):!!(a.perms&&a.perms[k])} onChange={e=>updP(i,k,e.target.checked)}/>{lb}</label>)}
      </div>}
    </div>;})}
   </div>
