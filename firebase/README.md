@@ -23,6 +23,12 @@ Firebase 控制台 → 项目 `gambol-asset` → **Authentication** → **Sign-i
 - Firebase 控制台 → **Firestore Database** → **规则（Rules）**：把 `firestore.rules` 的内容整个粘贴进去，点 **发布**。
 - Firebase 控制台 → **Storage** → **规则（Rules）**：把 `storage.rules` 的内容粘贴进去，点 **发布**。控制台如果询问是否允许 Storage 读取 Firestore，选允许。
 
+## 4. 操作日志的规则（上线操作日志功能之后）
+
+`firestore.rules` 里加了 `logs`（操作日志）的规则：只有超级管理员能查看，任何人都不能修改或删除日志。把 `firestore.rules` 的内容重新粘贴到 Firebase 控制台 → Firestore Database → 规则，点 **发布**。
+
+不发布也能用，只是在发布之前，子管理员理论上能看到或改动日志。
+
 ## 日常管理
 
 - **新增账号**：权限管理 → “+ 子管理员”，填账号和初始密码。对方首次登录时要自己改密码。

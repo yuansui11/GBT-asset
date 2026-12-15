@@ -213,6 +213,36 @@ const DICT={
  inHistory:{zh:"各月记录",en:"Monthly records",th:"บันทึกรายเดือน"},
  inErrLoad:{zh:"暂时读不到点检数据，系统会自动重试。如果一直这样，请刷新页面或联系超级管理员。",en:"Can’t load inspections right now. Retrying automatically. If this persists, refresh or contact the super admin.",th:"โหลดข้อมูลการตรวจไม่ได้ กำลังลองใหม่อัตโนมัติ"},
  inEmpty:{zh:"本月还没有记录。到「填写点检」逐项拍照、勾选结果即可。",en:"Nothing recorded this month yet. Open ‘Fill in’ to add photos and results.",th:"เดือนนี้ยังไม่มีข้อมูล ไปที่ ‘กรอกผลตรวจ’ เพื่อถ่ายรูปและบันทึกผล"},
+/* 看板与日志 */
+ board:{zh:"看板",en:"Dashboard",th:"แดชบอร์ด"},
+ logs:{zh:"操作日志",en:"Activity log",th:"บันทึกการใช้งาน"},
+ more:{zh:"更多",en:"More",th:"เพิ่มเติม"},
+ bdMore:{zh:"查看",en:"View",th:"ดู"},
+ bdScore:{zh:"本月点检合格率",en:"Inspection score",th:"คะแนนตรวจเดือนนี้"},
+ bdFilled:{zh:"本月点检进度",en:"Inspection progress",th:"ความคืบหน้าการตรวจ"},
+ bdTrend:{zh:"近 6 个月点检合格率",en:"Inspection score, last 6 months",th:"คะแนนตรวจ 6 เดือนล่าสุด"},
+ bdNoData:{zh:"无记录",en:"No record",th:"ไม่มีข้อมูล"},
+ bdPeople:{zh:"员工点检完成情况",en:"Inspection work by person",th:"งานตรวจรายบุคคล"},
+ bdNoPeople:{zh:"本月还没有人填写点检。",en:"No one has filled in inspections this month.",th:"เดือนนี้ยังไม่มีใครกรอกผลตรวจ"},
+ bdPh:{zh:"张照片",en:"photos",th:"รูป"},
+ bdPeopleHint:{zh:"项数按填写点检结果的人统计，照片按上传的人统计。",en:"Items count who entered each result; photos count who uploaded them.",th:"นับรายการตามผู้กรอกผล และนับรูปตามผู้อัปโหลด"},
+ bdStock:{zh:"进行中的盘点",en:"Open stocktakes",th:"การตรวจนับที่กำลังดำเนินการ"},
+ bdNoStock:{zh:"没有进行中的盘点。",en:"No open stocktakes.",th:"ไม่มีการตรวจนับที่เปิดอยู่"},
+ bdFeed:{zh:"最近动态",en:"Recent activity",th:"ความเคลื่อนไหวล่าสุด"},
+ logHint:{zh:"记录所有人对资产、盘点、点检、权限的改动，以及登录和退出。日志只能查看，不能修改或删除。",en:"Every change to assets, stocktakes, inspections and permissions, plus sign-ins and sign-outs. Entries can’t be edited or deleted.",th:"บันทึกการเปลี่ยนแปลงทั้งหมดและการเข้า/ออกจากระบบ แก้ไขหรือลบไม่ได้"},
+ logFrom:{zh:"开始日期",en:"From",th:"ตั้งแต่"},
+ logTo:{zh:"结束日期",en:"To",th:"ถึง"},
+ logAllMod:{zh:"全部模块",en:"All modules",th:"ทุกโมดูล"},
+ logAllWho:{zh:"全部人员",en:"Everyone",th:"ทุกคน"},
+ logSearch:{zh:"搜索对象或说明",en:"Search target or detail",th:"ค้นหา"},
+ logErr:{zh:"暂时读不到操作日志，系统会自动重试。",en:"Can’t load the activity log right now. Retrying automatically.",th:"โหลดบันทึกไม่ได้ กำลังลองใหม่"},
+ logTime:{zh:"时间",en:"Time",th:"เวลา"},
+ logWho:{zh:"操作人",en:"By",th:"ผู้ทำ"},
+ logMod:{zh:"模块",en:"Module",th:"โมดูล"},
+ logAct:{zh:"动作",en:"Action",th:"การกระทำ"},
+ logDetail:{zh:"对象 / 说明",en:"Target / detail",th:"รายการ / รายละเอียด"},
+ logEmpty:{zh:"还没有记录。",en:"No entries yet.",th:"ยังไม่มีบันทึก"},
+ logMore:{zh:"加载更多",en:"Load more",th:"โหลดเพิ่ม"},
 };
 const STLABEL={"在用":{en:"In use",th:"ใช้งาน"},"闲置":{en:"Idle",th:"ว่าง"},"维修":{en:"Repair",th:"ซ่อม"},"报废":{en:"Scrapped",th:"ยกเลิก"},"已出售":{en:"Sold",th:"ขายแล้ว"},"丢失":{en:"Lost",th:"สูญหาย"},"退回":{en:"Returned",th:"คืน"},"编辑":{en:"Edit",th:"แก้ไข"},"照片":{en:"Photo",th:"รูปภาพ"},"划拨":{en:"Transfer",th:"โอน"},"新增":{en:"Added",th:"เพิ่ม"},"恢复":{en:"Restored",th:"กู้คืน"}}
 const HX={"添加照片":{en:"Photo added",th:"เพิ่มรูปภาพ"},"删除照片":{en:"Photo deleted",th:"ลบรูปภาพ"},"恢复为在用":{en:"Restored to in use",th:"กู้คืนเป็นใช้งาน"},"手动新增资产":{en:"Asset added manually",th:"เพิ่มทรัพย์สินด้วยตนเอง"},"批量导入":{en:"Imported from file",th:"นำเข้าจากไฟล์"},"导入时标记为已报废":{en:"Marked scrapped at import",th:"ระบุว่ายกเลิกตั้งแต่นำเข้า"}};
@@ -246,6 +276,9 @@ function Svg({n,s=16,style,cls}){
   globe:<g><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></g>,
   qr:<g><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21h.01M17 21h4v-4"/></g>,
   shield:<g><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></g>,
+  chart:<path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/>,
+  history:<g><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></g>,
+  more:<g><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></g>,
   clip:<g><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 13l2 2 4-4.5"/></g>,
   download:<g><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></g>,
   eye:<g><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g>,
@@ -275,13 +308,14 @@ function compressToDataURL(src,cb){const rd=new FileReader();rd.onload=e=>{const
 function buildPalette(depts){const m={};let h=210;depts.forEach(d=>{const[r,g,b]=hsv(((h%360)+360)%360/360,0.62,0.7);m[d]=`rgb(${r},${g},${b})`;h+=137.508});return m;}
 function hsv(h,s,v){let i=Math.floor(h*6),f=h*6-i,p=v*(1-s),q=v*(1-f*s),t=v*(1-(1-f)*s),r,g,b;[[v,t,p],[q,v,p],[p,v,t],[p,q,v],[t,p,v],[v,p,q]][i%6].forEach((x,k)=>{if(k===0)r=x;if(k===1)g=x;if(k===2)b=x});return[Math.round(r*255),Math.round(g*255),Math.round(b*255)];}
 
-const NAVK=[["dash","dash"],["ledger","list"],["stock","clip"],["inspect","shield"],["transfer","tf"],["dispose","box"],["labels","tag"]];
+const NAVK=[["board","chart"],["dash","dash"],["ledger","list"],["stock","clip"],["inspect","shield"],["transfer","tf"],["dispose","box"],["labels","tag"]];
+const MOBK=["board","ledger","inspect","stock"];
 const LANGS=[["zh","中"],["en","EN"],["th","ไทย"]];
 
 function App(){
  const [lang,setLang]=useState(localStorage.getItem(LKEY)||"zh");
  const [docs,setDocs]=useState({}); const [loaded,setLoaded]=useState(false); const [err,setErr]=useState("");
- const [view,setView]=useState("dash");
+ const [view,setView]=useState("board"); const [inMonth,setInMonth]=useState(null); const [moreOpen,setMoreOpen]=useState(false);
  const [q,setQ]=useState(""); const [fDept,setFDept]=useState(""),[fStat,setFStat]=useState(""),[fCat,setFCat]=useState("");
  const [sel,setSel]=useState(null); const [edit,setEdit]=useState(false); const [modal,setModal]=useState(null);
  const [photos,setPhotos]=useState({}); const [printA,setPrintA]=useState(null); const [printBatch,setPrintBatch]=useState(null); const [camFor,setCamFor]=useState(null);
@@ -310,7 +344,7 @@ function App(){
  const byId=useMemo(()=>Object.fromEntries(assets.map(a=>[a.id,a])),[assets]);
  const cur=sel?byId[sel]:null;
  function open(id){setSel(id);setEdit(false);loadPhotos(id);}
- function patch(id,fields,h){const c=docs[id]||byId[id]||{};const data={...fields};if(h)data.hist=[...(c.hist||byId[id]?.hist||[]),h];DB.collection("assets").doc(String(id)).set(data,{merge:true});}
+ function patch(id,fields,h){const c=docs[id]||byId[id]||{};const data={...fields};if(h)data.hist=[...(c.hist||byId[id]?.hist||[]),h];DB.collection("assets").doc(String(id)).set(data,{merge:true});if(h){const a=byId[id]||c;logOp("asset",h.t,id+" "+(a.cn||a.en||""),h.x);}}
  async function loadPhotos(id){try{const d=await DB.collection("photos").doc(String(id)).get();setPhotos(p=>({...p,[id]:d.exists?((d.data()||{}).list||[]):[]}));}catch{setPhotos(p=>({...p,[id]:[]}));}}
  function pushPhoto(id,b64){setPhotos(p=>{const list=[...(p[id]||[]),b64].slice(0,12);DB.collection("photos").doc(String(id)).set({list});return{...p,[id]:list};});patch(id,{},{d:today(),t:"照片",x:"添加照片",by:who});}
  function uploadPhoto(id,src){setUpN(n=>n+1);compressToBlob(src,async blob=>{try{const ref=ST.ref("photos/"+id+"/"+Date.now()+"_"+Math.random().toString(36).slice(2,7)+".jpg");await ref.put(blob,{contentType:"image/jpeg"});const url=await ref.getDownloadURL();pushPhoto(id,url);}catch(e){alert("照片上传失败 / Upload failed: "+((e&&e.message)||e));}setUpN(n=>Math.max(0,n-1));});}
@@ -336,11 +370,11 @@ function App(){
  async function doLogin(u0,p,remember){const u=normU(u0);if(!u||!p)return"loginErr";setLoginBusy(true);
   try{await AUTH.setPersistence(remember?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION);
    let email=emailOf(u);try{const d=await DB.collection("logins").doc(u).get();if(d.exists&&d.data().email)email=d.data().email;}catch(e){}
-   try{const cr=await AUTH.signInWithEmailAndPassword(email,p);try{await linkLegacy(u,p,cr.user.uid,email);}catch(e){}}
+   try{const cr=await AUTH.signInWithEmailAndPassword(email,p);try{await linkLegacy(u,p,cr.user.uid,email);}catch(e){}LOGWHO.uid=cr.user.uid;LOGWHO.name=u;logOp("auth","登录",u,"");}
    catch(e){const k=errKey(e);if(k!=="loginErr")return k;if(!(await legacyLogin(u,p)))return"loginErr";}
    try{localStorage.setItem(LASTU,u);localStorage.setItem(REMEMBER,remember?"1":"0");}catch(e){}return"";
   }catch(e){return errKey(e);}finally{setLoginBusy(false);}}
- function logout(){setAcctMenu(false);AUTH.signOut();}
+ function logout(){setAcctMenu(false);logOp("auth","退出",(cfg&&auth&&auth.u)||"","");AUTH.signOut();}
  const isSuper=auth&&auth.role==="super";
  /* 超级管理员设好新密码后，把还没迁移的子账号一次性迁移（用配置里的旧密码建账号，首次登录要求改密码），然后删掉所有明文密码 */
  useEffect(()=>{if(!isSuper||!cfg||!user||!prof||prof.mustChange||migRef.current)return;const legacy=(cfg.accounts||[]).filter(a=>!a.uid&&a.p);const needSuper=!cfg.superUid;if(!legacy.length&&!needSuper)return;
@@ -351,6 +385,10 @@ function App(){
    await CFG().set({accounts:next,uids:[...uids],superUid:cfg.superUid||user.uid},{merge:true});}finally{migRef.current=false;}})();},[isSuper,cfg,user,prof]);
  const perms=isSuper?{edit:1,add:1,transfer:1,dispose:1,photo:1,stock:1,inspect:1}:{...((auth&&auth.perms)||{}),stock:!(auth&&auth.perms&&auth.perms.stock===false),inspect:!(auth&&auth.perms&&auth.perms.inspect===false)};
  const who=(auth&&auth.name)||"";
+ LOGWHO.name=who||LOGWHO.name; LOGWHO.uid=(user&&user.uid)||"";
+ const NAV=isSuper?[...NAVK,["logs","history"]]:NAVK;
+ function go(k){setMoreOpen(false);if(k==="inspect")setInMonth(null);setView(k);}
+ function goInspect(m){setMoreOpen(false);setInMonth(m);setView("inspect");}
  const hx=x=>{if(lang==="zh"||!x)return x;if(HX[x])return HX[x][lang]||x;let r=String(x);Object.keys(HF).forEach(k=>{r=r.split(k+" ").join(t(HF[k]).replace(" ฿","")+" ");});Object.keys(CATLABEL).forEach(k=>{r=r.split(k).join(CATLABEL[k][lang]||k);});Object.keys(STLABEL).forEach(k=>{if(r===k)r=STLABEL[k][lang]||k;});return r;};
  const dn=n=>{if(lang==="zh"||!n)return n;if(n==="超级管理员")return t("superAdmin");const m=/^子管理员(\d*)$/.exec(n);return m?t("subAdmin")+(m[1]?" "+m[1]:""):n;};
  const ctx={lang,t,sl,cl,nm,PAL,perms,isSuper,hx,dn};
@@ -372,7 +410,7 @@ function App(){
     </div>
    </div>
    <div className="px-3 space-y-0.5">
-    {NAVK.map(([k,ic])=>{const on=view===k;return <button key={k} onClick={()=>setView(k)} style={{background:on?"#fff":"transparent",color:on?INK:"#6E6B62",boxShadow:on?`inset 2px 0 0 ${AI}`:"none",border:on?`1px solid ${LINE}`:"1px solid transparent"}} className="w-full flex items-center gap-2.5 px-3 h-9 rounded-md text-[12.5px] hover:bg-white/70"><Svg n={ic} s={15} style={{color:on?AI:"#A8A59C"}}/>{t(k)}</button>;})}
+    {NAV.map(([k,ic])=>{const on=view===k;return <button key={k} onClick={()=>go(k)} style={{background:on?"#fff":"transparent",color:on?INK:"#6E6B62",boxShadow:on?`inset 2px 0 0 ${AI}`:"none",border:on?`1px solid ${LINE}`:"1px solid transparent"}} className="w-full flex items-center gap-2.5 px-3 h-9 rounded-md text-[12.5px] hover:bg-white/70"><Svg n={ic} s={15} style={{color:on?AI:"#A8A59C"}}/>{t(k)}</button>;})}
    </div>
    <div className="mt-auto px-5 py-4" style={{color:SUB}}>
     <div className="text-[11px] flex items-center gap-1.5"><span className="truncate">{dn(auth.name)}</span>{dn(auth.name)!==(isSuper?t("superAdmin"):t("subAdmin"))&&<span>· {isSuper?t("superAdmin"):t("subAdmin")}</span>}</div>
@@ -397,22 +435,28 @@ function App(){
     </div>
    </div>
    <div className="pb-20 sm:pb-0">
+    {view==="board"&&<Board {...{assets,recs:inRecs,stocks,isSuper,go,goInspect}}/>}
+    {view==="logs"&&isSuper&&<Logs/>}
     {view==="dash"&&<Dashboard assets={assets} PAL={PAL} onGoto={gotoLedger} onOpen={open}/>}
     {view==="ledger"&&<Ledger {...{assets,depts,cats,PAL,q,setQ,fDept,setFDept,fStat,setFStat,fCat,setFCat,open,onAdd:()=>setModal("add"),onImport:()=>setModal("import"),onScan:()=>setScanOpen(true)}}/>}
-    {view==="inspect"&&<Inspect recs={inRecs} inErr={inErr} who={who} flash={flash}/>}
+    {view==="inspect"&&<Inspect key={inMonth||"cur"} initMonth={inMonth} recs={inRecs} inErr={inErr} who={who} flash={flash}/>}
     {view==="stock"&&<Stocktake {...{assets,byId,stocks,stErr,depts,cats,who,open}}/>}
     {view==="transfer"&&<Transfers assets={assets} open={open}/>}
     {view==="dispose"&&<Disposal assets={assets} open={open}/>}
     {view==="labels"&&<Labels assets={assets} depts={depts} onPrintOne={setPrintA} onPrintBatch={setPrintBatch}/>}
    </div>
    <div className="sm:hidden fixed bottom-0 left-0 right-0 z-30 flex" style={{background:"rgba(251,250,247,.96)",backdropFilter:"blur(6px)",borderTop:`1px solid ${LINE}`}}>
-    {NAVK.map(([k,ic])=>{const on=view===k;return <button key={k} onClick={()=>setView(k)} className="flex-1 flex flex-col items-center justify-center gap-0.5 py-2" style={{color:on?AI:"#8A8781"}}><Svg n={ic} s={18}/><span className="text-[9.5px] leading-none">{t(k)}</span></button>;})}
+    {NAV.filter(([k])=>MOBK.includes(k)).map(([k,ic])=>{const on=view===k;return <button key={k} onClick={()=>go(k)} className="flex-1 flex flex-col items-center justify-center gap-0.5 py-2" style={{color:on?AI:"#8A8781"}}><Svg n={ic} s={18}/><span className="text-[9.5px] leading-none">{t(k)}</span></button>;})}
+    {(()=>{const on=!MOBK.includes(view);return <button onClick={()=>setMoreOpen(v=>!v)} aria-expanded={moreOpen} className="flex-1 flex flex-col items-center justify-center gap-0.5 py-2" style={{color:on?AI:"#8A8781"}}><Svg n="more" s={18}/><span className="text-[9.5px] leading-none">{on?t(view):t("more")}</span></button>;})()}
    </div>
+   {moreOpen&&<div className="sm:hidden fixed inset-0 z-[29]" onClick={()=>setMoreOpen(false)}><div onClick={e=>e.stopPropagation()} className="absolute right-2 bottom-[62px] w-[190px] rounded-lg py-1 shadow-lg" style={{background:"#fff",border:`1px solid ${LINE}`}}>
+    {NAV.filter(([k])=>!MOBK.includes(k)).map(([k,ic])=><button key={k} onClick={()=>go(k)} className="w-full flex items-center gap-2.5 px-3 py-2.5 text-[13px] hover:bg-stone-50" style={{color:view===k?AI:INK}}><Svg n={ic} s={16}/>{t(k)}</button>)}
+   </div></div>}
   </div>
 
   {cur&&<Drawer {...{cur,who,cats,uploading:upN>0,photos:photos[cur.id]||[],edit,setEdit,patch,addPhotoFiles,delPhotoIdx,openCamera:setCamFor,close:()=>setSel(null),transfer:()=>setModal("transfer"),dispose:()=>setModal("dispose"),print:()=>setPrintA(cur)}}/>}
-  {modal==="import"&&<ImportModal existing={new Set(assets.map(a=>String(a.id)))} onClose={()=>setModal(null)} onImport={async list=>{for(let i=0;i<list.length;i+=400){const b=DB.batch();list.slice(i,i+400).forEach(a=>b.set(DB.collection("assets").doc(String(a.id)),{...a,add:true,hist:[{d:today(),t:"新增",x:"批量导入",by:who}]}));await b.commit();}}}/>}
-  {modal==="add"&&<AddModal depts={depts} cats={cats} onClose={()=>setModal(null)} onSave={a=>{DB.collection("assets").doc(String(a.id)).set({...a,add:true,hist:[{d:today(),t:"新增",x:"手动新增资产",by:who}]});setModal(null);}}/>}
+  {modal==="import"&&<ImportModal existing={new Set(assets.map(a=>String(a.id)))} onClose={()=>setModal(null)} onImport={async list=>{logOp("asset","批量导入",list.length+" 项","");for(let i=0;i<list.length;i+=400){const b=DB.batch();list.slice(i,i+400).forEach(a=>b.set(DB.collection("assets").doc(String(a.id)),{...a,add:true,hist:[{d:today(),t:"新增",x:"批量导入",by:who}]}));await b.commit();}}}/>}
+  {modal==="add"&&<AddModal depts={depts} cats={cats} onClose={()=>setModal(null)} onSave={a=>{logOp("asset","新增",a.id+" "+(a.cn||a.en||""),"手动新增资产");DB.collection("assets").doc(String(a.id)).set({...a,add:true,hist:[{d:today(),t:"新增",x:"手动新增资产",by:who}]});setModal(null);}}/>}
   {modal==="transfer"&&cur&&<TransferModal cur={cur} onClose={()=>setModal(null)} onSave={f=>{patch(cur.id,{user:f.user,manager:f.manager,location:f.location},{d:f.date,t:"划拨",x:`${f.from||"—"} → ${f.user||"—"}${f.location?"，"+f.location:""}${f.note?"（"+f.note+"）":""}`,by:who});setModal(null);}}/>}
   {modal==="dispose"&&cur&&<DisposeModal onClose={()=>setModal(null)} onSave={f=>{patch(cur.id,{status:f.status,disp:f.status},{d:f.date,t:f.status,x:f.reason||f.status,by:who});setModal(null);}}/>}
   {printA&&<PrintLabel a={printA} onDone={()=>setPrintA(null)}/>}
@@ -807,7 +851,7 @@ function Stocktake({assets,byId,stocks,stErr,depts,cats,who,open}){
 function NewStock({assets,depts,cats,who,onClose,onCreated}){
  const {t,cl}=useL(); const [f,setF]=useState({name:today().slice(0,7)+" 盘点",dept:"",cat:""}); const [busy,setBusy]=useState(false); const set=(k,v)=>setF(p=>({...p,[k]:v}));
  const ids=useMemo(()=>assets.filter(a=>!DISPOSE.includes(a.status)&&(!f.dept||a.dept===f.dept)&&(!f.cat||a.cat===f.cat)).map(a=>String(a.id)),[assets,f.dept,f.cat]);
- async function go(){setBusy(true);try{const r=await DB.collection("stocktakes").add({name:f.name.trim()||today()+" 盘点",dept:f.dept,cat:f.cat,ids,items:{},extra:{},status:"open",created:today(),createdAt:Date.now(),by:who});onCreated(r.id);}catch(e){setBusy(false);}}
+ async function go(){setBusy(true);try{logOp("stock","新建盘点",f.name.trim()||today()+" 盘点",[f.dept,f.cat].filter(Boolean).join(" · ")+" · "+ids.length+" 项");const r=await DB.collection("stocktakes").add({name:f.name.trim()||today()+" 盘点",dept:f.dept,cat:f.cat,ids,items:{},extra:{},status:"open",created:today(),createdAt:Date.now(),by:who});onCreated(r.id);}catch(e){setBusy(false);}}
  return <Shell title={t("stNew")} onClose={onClose}>
   <Row label={t("stName")}><input value={f.name} onChange={e=>set("name",e.target.value)} style={inp} className={I}/></Row>
   <div className="grid grid-cols-2 gap-x-3">
@@ -851,14 +895,14 @@ function StockDetail({st,assets,byId,who,open,onBack}){
     {canAct&&<button onClick={()=>setScan(true)} style={{background:AI}} className="h-9 px-4 rounded-md text-white flex items-center gap-1.5 text-[13px] hover:opacity-90"><Svg n="qr" s={15}/>{t("stScan")}</button>}
     <button onClick={exportSt} style={{border:`1px solid ${LINE}`,background:"#fff"}} className="h-9 px-3 rounded-md flex items-center gap-1.5 text-[12.5px] hover:bg-stone-50"><Svg n="download" s={14}/>{t("exp")}</button>
     {perms.stock&&isOpen&&<button onClick={()=>setAsk("close")} style={{border:`1px solid ${LINE}`,background:"#fff"}} className="h-9 px-3 rounded-md text-[12.5px] hover:bg-stone-50">{t("stClose")}</button>}
-    {isSuper&&!isOpen&&<button onClick={()=>ref.update({status:"open"})} style={{border:`1px solid ${LINE}`,background:"#fff"}} className="h-9 px-3 rounded-md text-[12.5px] hover:bg-stone-50">{t("stReopen")}</button>}
+    {isSuper&&!isOpen&&<button onClick={()=>{ref.update({status:"open"});logOp("stock","重新打开盘点",st.name,"");}} style={{border:`1px solid ${LINE}`,background:"#fff"}} className="h-9 px-3 rounded-md text-[12.5px] hover:bg-stone-50">{t("stReopen")}</button>}
     {isSuper&&<button onClick={()=>setAsk("del")} style={{border:`1px solid ${LINE}`,background:"#fff",color:"#B04A3F"}} className="h-9 px-3 rounded-md text-[12.5px] hover:bg-stone-50">{t("del")}</button>}
    </div>
   </div>
   {ask&&<div className="mt-3 rounded-lg px-4 py-3 flex items-center gap-3 flex-wrap text-[12.5px]" style={{background:ask==="del"?"#F6E9E7":"#F5EEDF"}}>
    <span className="flex-1 min-w-[200px]">{ask==="del"?t("stDelAsk"):t("stCloseAsk")}</span>
    <button onClick={()=>setAsk(null)} style={{border:`1px solid ${LINE}`,background:"#fff"}} className="h-8 px-3 rounded-md">{t("cancel")}</button>
-   <button onClick={()=>{if(ask==="del"){ref.delete();onBack();}else{ref.update({status:"closed",closedAt:nowStr(),closedBy:who});}setAsk(null);}} style={{background:ask==="del"?"#B04A3F":AI}} className="h-8 px-3 rounded-md text-white">{ask==="del"?t("del"):t("stClose")}</button>
+   <button onClick={()=>{if(ask==="del"){logOp("stock","删除盘点",st.name,stProg(st).done+"/"+stProg(st).total);ref.delete();onBack();}else{ref.update({status:"closed",closedAt:nowStr(),closedBy:who});logOp("stock","结束盘点",st.name,stProg(st).done+"/"+stProg(st).total);}setAsk(null);}} style={{background:ask==="del"?"#B04A3F":AI}} className="h-8 px-3 rounded-md text-white">{ask==="del"?t("del"):t("stClose")}</button>
   </div>}
   <Card className="mt-4"><div className="flex items-baseline gap-2 flex-wrap"><span className="text-[28px] font-medium tabular-nums leading-none">{p.done}</span><span style={{color:SUB}} className="text-[13px] tabular-nums">/ {p.total} {t("stDone")} · {p.pct}%</span>
    <span className="ml-auto text-[12px] tabular-nums" style={{color:SUB}}>{t("stTodo")} {p.total-p.done}{Object.keys(extra).length?" · "+t("stExtra")+" "+Object.keys(extra).length:""}</span></div>
@@ -937,16 +981,17 @@ function Lbl({children}){return <span style={{color:SUB}} className="text-[11px]
 function Tag({c,children}){const C={r:["#B04A3F","#F6E9E7"],a:["#94701F","#F5EEDF"],g:["#4B7A5A","#EAF1EC"],b:["#2F4A6B","#E7EDF4"]}[c]||["#6B6F7A","#EEEFF1"];return <span className="inline-block px-1.5 py-[3px] rounded text-[10.5px] leading-none mr-1 mb-1" style={{color:C[0],background:C[1]}}>{children}</span>;}
 const IN_SC={pass:"#4B7A5A",fail:"#B04A3F",na:"#94701F"};
 
-function Inspect({recs,inErr,who,flash}){
+function Inspect({recs,inErr,who,flash,initMonth}){
  const {t,lang,perms}=useL();
- const [month,setMonth]=useState(ymNow()); const [sub,setSub]=useState("home"); const [tb,setTb]=useState(CHECKLIST[0].id); const [jump,setJump]=useState(null);
+ const [month,setMonth]=useState(initMonth||ymNow()); const [sub,setSub]=useState("home"); const [tb,setTb]=useState(CHECKLIST[0].id); const [jump,setJump]=useState(null);
  const rec=recs.find(r=>r._id===month)||null;
  const can=!!perms.inspect;
  const FV=firebase.firestore.FieldValue;
  function save(m,obj){return DB.collection("inspections").doc(m).set({month:m,...obj,updatedAt:Date.now(),updatedBy:who},{merge:true}).catch(e=>flash(t("inSaveFail")+"："+((e&&(e.code||e.message))||e)));}
  /* 第一次填写时自动带出巡检日期和巡检人 */
  function autoHead(m,r){const h={};if(!(r&&r.date))h.date=ymdLocal(new Date());if(!(r&&r.inspector)&&who)h.inspector=who;return h;}
- function setItem(id,fields){save(month,{...autoHead(month,rec),items:{[id]:fields}});}
+ function setItem(id,fields){save(month,{...autoHead(month,rec),items:{[id]:fields}});inLog(month,id,fields);}
+ function saveHead(k,v){save(month,{[k]:v});logOp("inspect","表头",month,(IN_FLD[k]||k)+"："+(v||"—"));}
  function goItem(m,id){const it=IN_BY[id];setMonth(m);setTb(it.table);setSub("entry");setJump(id);}
  useEffect(()=>{if(sub!=="entry"||!jump)return;const tm=setTimeout(()=>{const el=document.getElementById("in-"+jump);if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.animate&&el.animate([{boxShadow:"0 0 0 3px #2F4A6B"},{boxShadow:"0 0 0 0 transparent"}],{duration:1600});}setJump(null);},120);return()=>clearTimeout(tm);},[sub,jump,tb]);
  const SUBS=[["home",t("inOverview")],["entry",t("inEntry")],["report",t("inReport")]];
@@ -955,13 +1000,13 @@ function Inspect({recs,inErr,who,flash}){
    <label className="flex items-center gap-2 text-[12px]" style={{color:SUB}}>{t("inMonth")}<input type="month" value={month} max={ymNow()} onChange={e=>e.target.value&&setMonth(e.target.value)} style={inp} className="rounded-md px-2 h-8 text-[13px] outline-none" /></label></div>
   <div className="flex rounded-md overflow-hidden mt-4 w-fit no-print" style={{border:`1px solid ${LINE}`}}>{SUBS.map(([k,lb])=><button key={k} onClick={()=>setSub(k)} style={{background:sub===k?AI:"#fff",color:sub===k?"#fff":INK}} className="h-8 px-4 text-[12.5px]">{lb}</button>)}</div>
   {inErr&&<div role="alert" className="mt-4 rounded-lg px-4 py-3 text-[12.5px] no-print" style={{background:"#F6E9E7",color:"#8E3A31"}}>{t("inErrLoad")}<span className="opacity-70">（{inErr}）</span></div>}
-  {sub==="home"&&<InHome {...{recs,rec,month,can,save,setMonth,goItem}} onTable={id=>{setTb(id);setSub("entry");}}/>}
+  {sub==="home"&&<InHome {...{recs,rec,month,can,save,saveHead,setMonth,goItem}} onTable={id=>{setTb(id);setSub("entry");}}/>}
   {sub==="entry"&&<InEntry {...{rec,month,tb,setTb,can,save,setItem,who,flash}}/>}
   {sub==="report"&&<InReport {...{rec,month,tb,setTb}}/>}
  </div>;
 }
 
-function InHome({recs,rec,month,can,save,setMonth,goItem,onTable}){
+function InHome({recs,rec,month,can,save,saveHead,setMonth,goItem,onTable}){
  const {t,lang,dn}=useL();
  const s=inStats(rec,null); const issues=useMemo(()=>inOpenIssues(recs),[recs]); const now=new Date(); const td=ymdLocal(now);
  const hist=[...recs].sort((a,b)=>b._id.localeCompare(a._id));
@@ -993,7 +1038,7 @@ function InHome({recs,rec,month,can,save,setMonth,goItem,onTable}){
      </button>
      <div className="flex flex-col items-end gap-1.5 shrink-0">
       <span className="text-[11.5px] tabular-nums" style={{color:age>45?"#B04A3F":SUB}}>{tfm(t("inDaysOpen"),{n:age})}</span>
-      <select disabled={!can} value={o.r.fix.status||"open"} onChange={e=>save(o.month,{items:{[o.it.id]:{fix:{status:e.target.value,...(e.target.value==="closed"?{closedAt:dtLocal(new Date())}:{})}}}})} style={inp} className="rounded-md px-2 h-8 text-[12px] outline-none bg-white">
+      <select disabled={!can} value={o.r.fix.status||"open"} onChange={e=>{save(o.month,{items:{[o.it.id]:{fix:{status:e.target.value,...(e.target.value==="closed"?{closedAt:dtLocal(new Date())}:{})}}}});inLog(o.month,o.it.id,{fix:{status:e.target.value}});}} style={inp} className="rounded-md px-2 h-8 text-[12px] outline-none bg-white">
        {["open","doing","closed"].map(k=><option key={k} value={k}>{t("fx_"+k)}</option>)}</select>
      </div>
     </div>;})}
@@ -1001,10 +1046,10 @@ function InHome({recs,rec,month,can,save,setMonth,goItem,onTable}){
 
   <div className="text-[14px] font-medium mt-7">{t("inHeader")}</div>
   <Card className="mt-2.5"><div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-   <label><Lbl>{t("inDate")}</Lbl><TxtIn type="date" v={rec&&rec.date} dis={!can} on={v=>save(month,{date:v})}/></label>
-   <label><Lbl>{t("inInspector")}</Lbl><TxtIn v={rec&&rec.inspector} dis={!can} ph="—" on={v=>save(month,{inspector:v})}/></label>
-   <label><Lbl>{t("dept")}</Lbl><TxtIn v={rec&&rec.dept} dis={!can} ph="—" on={v=>save(month,{dept:v})}/></label>
-   <label><Lbl>{t("inSign")}</Lbl><TxtIn v={rec&&rec.sign} dis={!can} ph="—" on={v=>save(month,{sign:v})}/></label>
+   <label><Lbl>{t("inDate")}</Lbl><TxtIn type="date" v={rec&&rec.date} dis={!can} on={v=>saveHead("date",v)}/></label>
+   <label><Lbl>{t("inInspector")}</Lbl><TxtIn v={rec&&rec.inspector} dis={!can} ph="—" on={v=>saveHead("inspector",v)}/></label>
+   <label><Lbl>{t("dept")}</Lbl><TxtIn v={rec&&rec.dept} dis={!can} ph="—" on={v=>saveHead("dept",v)}/></label>
+   <label><Lbl>{t("inSign")}</Lbl><TxtIn v={rec&&rec.sign} dis={!can} ph="—" on={v=>saveHead("sign",v)}/></label>
   </div><div style={{color:SUB}} className="text-[11.5px] mt-2.5">{t("inHeaderHint")}</div></Card>
 
   {hist.length>0&&<React.Fragment><div className="text-[14px] font-medium mt-7">{t("inHistory")}</div>
@@ -1026,14 +1071,14 @@ function InEntry({rec,month,tb,setTb,can,save,setItem,who,flash}){
  function upload(it,files){const have=inRec(rec,it.id).photos.length+(busy[it.id]||0);const room=Math.max(0,IN_MAXPH-have);const list=[...files].slice(0,room);
   if(files.length>room)flash(tfm(t("inPhOver"),{n:files.length-room}));
   list.forEach(async f=>{setBusy(b=>({...b,[it.id]:(b[it.id]||0)+1}));
-   try{const p=await inUpload(month,it,f,who);await save(month,{items:{[it.id]:{photos:FV.arrayUnion(p)}}});}
+   try{const p=await inUpload(month,it,f,who);await save(month,{items:{[it.id]:{photos:FV.arrayUnion(p)}}});logOp("inspect","点检照片",month+" · "+it.id+" "+LT(it.item,"zh"),p.at);}
    catch(e){flash(t("inUpFail")+"："+((e&&(e.code||e.message))||e));}
    setBusy(b=>({...b,[it.id]:Math.max(0,(b[it.id]||1)-1)}));});}
- function delPhoto(it,p){if(!confirm(t("inDelPhoto")))return;save(month,{items:{[it.id]:{photos:FV.arrayRemove(p)}}});try{ST.refFromURL(p.url).delete().catch(()=>{});}catch(e){}}
+ function delPhoto(it,p){if(!confirm(t("inDelPhoto")))return;logOp("inspect","删除点检照片",month+" · "+it.id+" "+LT(it.item,"zh"),p.at+(p.by?" · "+p.by:""));save(month,{items:{[it.id]:{photos:FV.arrayRemove(p)}}});try{ST.refFromURL(p.url).delete().catch(()=>{});}catch(e){}}
  function autoSum(){const fails=tbl.items.filter(it=>inRec(rec,it.id).status==="fail").map(it=>LT(it.item,lang)).join(lang==="zh"?"、":", ");const sc=st.score==null?"—":st.score;
   let s=lang==="zh"?`本次检查 ${st.total} 项，合格 ${st.pass} 项，不合格 ${st.fail} 项，未检查 ${st.na+st.blank} 项，加权合格率 ${sc}%。`:lang==="en"?`${st.total} items checked: ${st.pass} pass, ${st.fail} fail, ${st.na+st.blank} not checked. Weighted score ${sc}%.`:`ตรวจ ${st.total} รายการ ผ่าน ${st.pass} ไม่ผ่าน ${st.fail} ยังไม่ตรวจ ${st.na+st.blank} คะแนนถ่วงน้ำหนัก ${sc}%`;
   if(fails)s+=lang==="zh"?`不合格项：${fails}。`:lang==="en"?` Failed: ${fails}.`:` ไม่ผ่าน: ${fails}`;
-  save(month,{summaries:{[tb]:s}});}
+  save(month,{summaries:{[tb]:s}});logOp("inspect","巡检总结",month+" · "+LT(tbl.name,"zh"),s);}
  const items=tbl.items.filter(it=>{const r=inRec(rec,it.id);return !only||(only==="todo"?!r.status:r.status===only);});
  let lastArea="";
  return <div>
@@ -1050,7 +1095,7 @@ function InEntry({rec,month,tb,setTb,can,save,setItem,who,flash}){
    {items.length===0&&<Card className="mt-3"><div className="text-center py-6" style={{color:SUB}}>—</div></Card>}
   </div>
   <Card className="mt-5"><Lbl>{t("inSummary")} · {LT(tbl.name,lang)}</Lbl>
-   <TxtIn area v={((rec&&rec.summaries)||{})[tb]} dis={!can} on={v=>save(month,{summaries:{[tb]:v}})}/>
+   <TxtIn area v={((rec&&rec.summaries)||{})[tb]} dis={!can} on={v=>{save(month,{summaries:{[tb]:v}});logOp("inspect","巡检总结",month+" · "+LT(tbl.name,"zh"),v);}}/>
    {can&&<button onClick={autoSum} style={{border:`1px solid ${LINE}`}} className="mt-2 h-8 px-3 rounded-md text-[12px] hover:bg-stone-50">{t("inAutoSum")}</button>}
   </Card>
   {cam&&<Camera onClose={()=>setCam(null)} onCapture={b=>upload(cam,[b])}/>}
@@ -1159,6 +1204,143 @@ function InReport({rec,month,tb,setTb}){
  </div>;
 }
 
+/* ---------- 操作日志 ----------
+   logs 集合只追加，不修改、不删除：{at 毫秒, t 时间文字, by 操作人, uid, mod 模块, act 动作, target 对象, detail 说明}。
+   日志页和看板里的“最近动态”只有超级管理员能看。 */
+const LOGWHO={name:"",uid:""};
+function logOp(mod,act,target,detail){try{DB.collection("logs").add({at:Date.now(),t:nowStr(),by:LOGWHO.name||"",uid:LOGWHO.uid||((AUTH.currentUser||{}).uid)||"",mod,act,target:String(target==null?"":target).slice(0,200),detail:String(detail==null?"":detail).slice(0,500)}).catch(()=>{});}catch(e){}}
+const LOGMOD={asset:{zh:"资产",en:"Assets",th:"ทรัพย์สิน"},stock:{zh:"盘点",en:"Stocktake",th:"ตรวจนับ"},inspect:{zh:"点检",en:"Inspection",th:"ตรวจสอบ"},perm:{zh:"权限",en:"Permissions",th:"สิทธิ์"},auth:{zh:"登录",en:"Sign-in",th:"เข้าสู่ระบบ"}};
+const LOGACT={"新增":{en:"Added",th:"เพิ่ม"},"批量导入":{en:"Imported",th:"นำเข้า"},"划拨":{en:"Transfer",th:"โอน"},"编辑":{en:"Edit",th:"แก้ไข"},"恢复":{en:"Restore",th:"กู้คืน"},
+ "新建盘点":{en:"New stocktake",th:"สร้างการตรวจนับ"},"结束盘点":{en:"Closed stocktake",th:"ปิดการตรวจนับ"},"重新打开盘点":{en:"Reopened stocktake",th:"เปิดการตรวจนับอีกครั้ง"},"删除盘点":{en:"Deleted stocktake",th:"ลบการตรวจนับ"},
+ "点检结果":{en:"Result",th:"ผลตรวจ"},"点检照片":{en:"Photo added",th:"เพิ่มรูป"},"删除点检照片":{en:"Photo deleted",th:"ลบรูป"},"整改":{en:"Corrective action",th:"การแก้ไข"},"点检填写":{en:"Details",th:"รายละเอียด"},"表头":{en:"Header",th:"หัวตาราง"},"巡检总结":{en:"Summary",th:"สรุปผล"},
+ "权限设置":{en:"Permissions saved",th:"บันทึกสิทธิ์"},"登录":{en:"Signed in",th:"เข้าสู่ระบบ"},"退出":{en:"Signed out",th:"ออกจากระบบ"}};
+const IN_RES={pass:"合格",fail:"不合格",na:"未检查","":"清除"};
+const IN_FX={open:"待整改",doing:"整改中",closed:"已关闭"};
+const IN_FLD={note:"备注",naReason:"未检查原因",expiry:"到期日",chill:"冷藏温度",freeze:"冷冻温度",time:"时段",weather:"天气",desc:"问题描述",owner:"责任人",due:"期限",status:"状态",date:"巡检日期",inspector:"巡检人",dept:"部门",sign:"签名"};
+/* 把点检的一次改动写成一条日志 */
+function inLog(month,id,f){const it=IN_BY[id];const tg=month+" · "+id+(it?" "+LT(it.item,"zh"):"");
+ if("status" in f)return logOp("inspect","点检结果",tg,IN_RES[f.status]||f.status);
+ if(f.fix){const x=Object.entries(f.fix).filter(([k])=>k!=="closedAt").map(([k,v])=>(IN_FLD[k]||k)+"："+(k==="status"?IN_FX[v]||v:v||"—")).join("；");return logOp("inspect","整改",tg,x);}
+ const flat={...f,...(f.extra||{}),...(f.cond||{})};delete flat.extra;delete flat.cond;
+ logOp("inspect","点检填写",tg,Object.entries(flat).map(([k,v])=>(IN_FLD[k]||k)+"："+(v||"—")).join("；"));}
+
+function Logs(){
+ const {t,lang,dn,hx,sl}=useL();
+ const [n,setN]=useState(200); const [list,setList]=useState([]); const [ld,setLd]=useState(true); const [err,setErr]=useState("");
+ const [from,setFrom]=useState(""); const [to,setTo]=useState(""); const [mod,setMod]=useState(""); const [who,setWho]=useState(""); const [q,setQ]=useState("");
+ useEffect(()=>{setLd(true);return live((ok,bad)=>{let r=DB.collection("logs");if(from)r=r.where("at",">=",new Date(from+"T00:00:00").getTime());if(to)r=r.where("at","<",new Date(to+"T00:00:00").getTime()+86400000);
+  return r.orderBy("at","desc").limit(n).onSnapshot(s=>{ok();setErr("");const l=[];s.forEach(d=>l.push({...d.data(),_id:d.id}));setList(l);setLd(false);},bad);},e=>{setErr(String((e&&(e.code||e.message))||e));setLd(false);});},[n,from,to]);
+ const people=useMemo(()=>[...new Set(list.map(x=>x.by).filter(Boolean))],[list]);
+ const al=a=>lang==="zh"?a:(LOGACT[a]&&LOGACT[a][lang])||sl(a);
+ const rows=useMemo(()=>{const s=q.trim().toLowerCase();return list.filter(x=>(!mod||x.mod===mod)&&(!who||x.by===who)&&(!s||[x.target,x.detail,x.act,x.by].join(" ").toLowerCase().includes(s)));},[list,mod,who,q]);
+ function exportL(){saveXlsx([["时间","操作人","模块","动作","对象","说明"],...rows.map(x=>[x.t,x.by,(LOGMOD[x.mod]||{}).zh||x.mod,x.act,x.target,x.detail])],"logs","GAMBOL_logs_"+today()+".xlsx",[17,12,8,12,30,50]);}
+ const box={border:`1px solid ${LINE}`,background:"#fff"};
+ return <div className="max-w-[1080px] mx-auto px-4 sm:px-6 lg:px-10 py-8">
+  <div className="flex items-end justify-between gap-3 flex-wrap"><H title={t("logs")} en="Activity log"/>
+   <button onClick={exportL} style={box} className="h-9 px-3 rounded-md flex items-center gap-1.5 text-[12.5px] hover:bg-stone-50"><Svg n="download" s={14}/>{t("exp")}</button></div>
+  <div style={{color:SUB}} className="text-[12px] mt-1.5">{t("logHint")}</div>
+  <div className="flex gap-2 flex-wrap items-center mt-4">
+   <input type="date" value={from} onChange={e=>setFrom(e.target.value)} aria-label={t("logFrom")} style={box} className="h-8 px-2 rounded-md text-[12px] outline-none"/><span style={{color:SUB}}>–</span>
+   <input type="date" value={to} onChange={e=>setTo(e.target.value)} aria-label={t("logTo")} style={box} className="h-8 px-2 rounded-md text-[12px] outline-none"/>
+   <Select v={mod} set={setMod} ph={t("logAllMod")} opts={Object.keys(LOGMOD).map(k=>[k,LOGMOD[k][lang]||LOGMOD[k].zh])}/>
+   <Select v={who} set={setWho} ph={t("logAllWho")} opts={people.map(p=>[p,dn(p)])}/>
+   <div className="relative ml-auto"><span className="absolute left-2.5 top-1/2 -translate-y-1/2" style={{color:SUB}}><Svg n="search" s={14}/></span><input value={q} onChange={e=>setQ(e.target.value)} placeholder={t("logSearch")} style={box} className="pl-8 pr-3 h-8 w-[220px] max-w-full rounded-md outline-none focus:border-stone-400 text-[12px]"/></div>
+  </div>
+  {err&&<div role="alert" className="mt-4 rounded-lg px-4 py-3 text-[12.5px]" style={{background:"#F6E9E7",color:"#8E3A31"}}>{t("logErr")}<span className="opacity-70">（{err}）</span></div>}
+  <div style={box} className="rounded-lg overflow-hidden mt-3">
+   <div className="hidden sm:grid grid-cols-[130px_96px_70px_110px_1fr] gap-3 px-4 py-2 text-[11px]" style={{color:SUB,borderBottom:`1px solid ${LINE}`,background:"#FBFAF7"}}><span>{t("logTime")}</span><span>{t("logWho")}</span><span>{t("logMod")}</span><span>{t("logAct")}</span><span>{t("logDetail")}</span></div>
+   {!ld&&rows.length===0&&<div className="px-4 py-12 text-center" style={{color:SUB}}>{t("logEmpty")}</div>}
+   {ld&&rows.length===0&&<div className="px-4 py-12 text-center" style={{color:SUB}}>{t("loading")}</div>}
+   {rows.map(x=><div key={x._id} className="grid grid-cols-2 sm:grid-cols-[130px_96px_70px_110px_1fr] gap-x-3 gap-y-0.5 px-4 py-2.5 text-[12.5px]" style={{borderBottom:`1px solid ${LINE}`}}>
+    <span className="tabular-nums" style={{color:SUB}}>{x.t}</span><span className="truncate">{dn(x.by)||"—"}</span>
+    <span style={{color:SUB}}>{(LOGMOD[x.mod]||{})[lang]||(LOGMOD[x.mod]||{}).zh||x.mod}</span><span>{al(x.act)}</span>
+    <span className="col-span-2 sm:col-span-1 min-w-0 break-words">{x.target&&<span className="font-medium">{x.target}</span>}{x.target&&x.detail?" · ":""}<span style={{color:"#6E6B62"}}>{hx(x.detail)}</span></span>
+   </div>)}
+  </div>
+  {list.length>=n&&<div className="text-center mt-4"><button onClick={()=>setN(v=>v+200)} style={box} className="h-9 px-4 rounded-md text-[12.5px] hover:bg-stone-50">{t("logMore")}</button></div>}
+ </div>;
+}
+
+/* ---------- 管理看板 ---------- */
+function lastMonths(k){const d=new Date();const out=[];for(let i=k-1;i>=0;i--){const x=new Date(d.getFullYear(),d.getMonth()-i,1);out.push(x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0"));}return out;}
+/* 单系列竖条图：圆角顶端，悬停显示数值 */
+function TrendBars({data,fmtV,onPick}){const [hov,setHov]=useState(null);const max=100;
+ return <div>
+  <div className="relative flex items-end gap-3 h-[150px] pt-5 pl-9" style={{borderBottom:`1px solid ${LINE}`}}>
+   {[50,100].map(g=><div key={g} className="absolute left-9 right-0 pointer-events-none" style={{bottom:g/max*130,borderTop:`1px dashed ${LINE}`}}><span className="absolute -top-[7px] -left-9 w-8 text-right text-[9.5px] tabular-nums" style={{color:SUB}}>{g}%</span></div>)}
+   {data.map((d,i)=>{const h=d.v==null?0:Math.max(3,d.v/max*130);const last=i===data.length-1;return <button key={d.k} onClick={()=>onPick&&onPick(d.k)} onMouseEnter={()=>setHov(i)} onMouseLeave={()=>setHov(null)} onFocus={()=>setHov(i)} onBlur={()=>setHov(null)} aria-label={d.k+" "+fmtV(d)} className="relative flex-1 h-full flex items-end justify-center">
+    {d.v==null?<span className="text-[11px] mb-1" style={{color:"#C9C6BE"}}>—</span>:<span style={{height:h,width:"min(36px,70%)",background:hov===i||last?AI:"#9FB0C4",borderRadius:"4px 4px 0 0",display:"block"}}/>}
+    {(last||hov===i)&&d.v!=null&&<span className="absolute text-[11px] tabular-nums font-medium" style={{bottom:h+4,color:INK}}>{d.v}%</span>}
+    {hov===i&&<span className="absolute z-10 -top-1 left-1/2 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-md px-2 py-1 text-[11px] text-white shadow" style={{background:"rgba(35,34,30,.92)"}}>{d.k} · {fmtV(d)}</span>}
+   </button>;})}
+  </div>
+  <div className="flex gap-3 mt-1.5 pl-9">{data.map(d=><span key={d.k} className="flex-1 text-center text-[10.5px] tabular-nums" style={{color:SUB}}>{d.k.slice(5)}</span>)}</div>
+ </div>;}
+/* 单系列横条：名称 + 条 + 数值 */
+function HBars({rows,unit}){const max=Math.max(1,...rows.map(r=>r[1]));return <div className="space-y-2">{rows.map(([k,v,sub])=><div key={k} className="flex items-center gap-2.5 text-[12px]">
+ <span className="w-[86px] shrink-0 truncate" title={k}>{k}</span>
+ <span className="flex-1 h-[10px] rounded-r" style={{background:"#F1EFE9"}}><span title={k+" · "+v+unit} style={{width:(v/max*100)+"%",background:AI,display:"block",height:"100%",borderRadius:"0 4px 4px 0"}}/></span>
+ <span className="w-[74px] shrink-0 text-right tabular-nums" style={{color:SUB}}><b className="font-medium" style={{color:INK}}>{v}</b>{sub?" · "+sub:""}</span></div>)}</div>;}
+
+function Board({assets,recs,stocks,isSuper,go,goInspect}){
+ const {t,lang,dn,hx,sl}=useL();
+ const m=ymNow(); const rec=recs.find(r=>r._id===m)||null; const s=inStats(rec,null); const td=ymdLocal(new Date());
+ const issues=useMemo(()=>inOpenIssues(recs),[recs]); const overdue=issues.filter(o=>o.r.fix.due&&o.r.fix.due<td);
+ const openSt=stocks.filter(x=>x.status==="open");
+ const A=useMemo(()=>({total:assets.length,inuse:assets.filter(a=>a.status==="在用").length,repair:assets.filter(a=>a.status==="维修").length,todo:assets.filter(a=>!DISPOSE.includes(a.status)&&(!a.user||!a.location)).length}),[assets]);
+ const trend=lastMonths(6).map(k=>{const r=recs.find(x=>x._id===k);const st=r?inStats(r,null):null;return{k,v:st&&st.score!=null?st.score:null,st};});
+ /* 本月每个人填了多少项、拍了多少张 */
+ const people=useMemo(()=>{const c={};const add=(p,f)=>{if(!p)return;c[p]=c[p]||{items:0,photos:0};c[p][f]++;};
+  for(const it of IN_ALL){const r=inRec(rec,it.id);if(r.status)add(r.by,"items");r.photos.forEach(p=>add(p.by,"photos"));}
+  return Object.entries(c).sort((a,b)=>b[1].items-a[1].items||b[1].photos-a[1].photos);},[rec]);
+ const [feed,setFeed]=useState([]);
+ useEffect(()=>{if(!isSuper)return;return live((ok,bad)=>DB.collection("logs").orderBy("at","desc").limit(8).onSnapshot(sn=>{ok();const l=[];sn.forEach(d=>l.push({...d.data(),_id:d.id}));setFeed(l);},bad),()=>{});},[isSuper]);
+ const al=a=>lang==="zh"?a:(LOGACT[a]&&LOGACT[a][lang])||sl(a);
+ const sec=(title,extra)=><div className="flex items-baseline justify-between gap-2 mb-3"><CardTitle>{title}</CardTitle>{extra}</div>;
+ const more=(k,lb)=><button onClick={()=>go(k)} className="text-[11.5px] underline underline-offset-2" style={{color:AI}}>{lb||t("bdMore")}</button>;
+ return <div className="max-w-[1080px] mx-auto px-4 sm:px-6 lg:px-10 py-8">
+  <H title={t("board")} en="Dashboard"/>
+  <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 mt-5">
+   <Kpi n={A.total} l={t("total")} sub={t("inUse")+" "+A.inuse} onClick={()=>go("dash")}/>
+   <Kpi n={s.score==null?"—":s.score+"%"} l={t("bdScore")} sub={m} c={AI} onClick={()=>goInspect(m)}/>
+   <Kpi n={s.done+"/"+s.total} l={t("bdFilled")} sub={Math.round(s.done/s.total*100)+"%"} onClick={()=>goInspect(m)}/>
+   <Kpi n={issues.length} l={t("inIssues")} sub={overdue.length?t("inOverdue")+" "+overdue.length:""} c={issues.length?"#B04A3F":INK} onClick={()=>goInspect(m)}/>
+   <Kpi n={A.todo} l={t("todo")} sub={t("todoSub")} c="#B08A3F" onClick={()=>go("ledger")}/>
+  </div>
+  <div className="grid lg:grid-cols-2 gap-3 mt-3">
+   <Card>{sec(t("bdTrend"),more("inspect"))}
+    <TrendBars data={trend} fmtV={d=>d.v==null?t("bdNoData"):d.v+"% · "+t("inProgress")+" "+d.st.done+"/"+d.st.total} onPick={k=>goInspect(k)}/>
+    <div className="grid grid-cols-3 gap-2 mt-4">{CHECKLIST.map(x=>{const st=inStats(rec,x.id);return <div key={x.id} className="text-[11.5px]"><div className="flex justify-between"><span>{LT(x.name,lang)}</span><span className="tabular-nums" style={{color:SUB}}>{st.done}/{st.total}</span></div><div className="mt-1"><Bar pct={Math.round(st.done/st.total*100)}/></div></div>;})}</div>
+   </Card>
+   <Card>{sec(t("bdPeople")+" · "+m)}
+    {people.length===0?<div className="text-[12.5px] py-6 text-center" style={{color:SUB}}>{t("bdNoPeople")}</div>
+     :<HBars unit={" "+t("items")} rows={people.slice(0,8).map(([p,v])=>[dn(p),v.items,v.photos+" "+t("bdPh")])}/>}
+    <div className="text-[11px] mt-3" style={{color:SUB}}>{t("bdPeopleHint")}</div>
+   </Card>
+  </div>
+  <div className="grid lg:grid-cols-2 gap-3 mt-3">
+   <Card>{sec(t("inIssues")+(issues.length?" · "+issues.length:""),issues.length>5&&more("inspect"))}
+    {issues.length===0?<div className="text-[12.5px] py-4" style={{color:SUB}}>{t("inIssuesNone")}</div>
+     :<div className="space-y-1.5">{[...overdue,...issues.filter(o=>!overdue.includes(o))].slice(0,5).map(o=>{const od=overdue.includes(o);return <button key={o.month+o.it.id} onClick={()=>goInspect(o.month)} className="w-full text-left flex items-center gap-2 text-[12.5px] py-1 hover:underline">
+      <span style={{width:7,height:7,borderRadius:9,background:o.it.weight===3?"#B04A3F":"#B08A3F",flex:"none"}}/>
+      <span className="truncate flex-1">{LT(o.it.item,lang)} <span style={{color:SUB}}>· {LT(o.it.area,lang)} · {o.month}</span></span>
+      {od?<span className="text-[11px] shrink-0" style={{color:"#B04A3F"}}>{t("inOverdue")}</span>:<span className="text-[11px] shrink-0" style={{color:SUB}}>{t("fx_"+(o.r.fix.status||"open"))}</span>}</button>;})}</div>}
+   </Card>
+   <Card>{sec(t("bdStock"),more("stock"))}
+    {openSt.length===0?<div className="text-[12.5px] py-4" style={{color:SUB}}>{t("bdNoStock")}</div>
+     :<div className="space-y-3">{openSt.slice(0,4).map(x=>{const p=stProg(x);return <div key={x._id}><div className="flex justify-between text-[12.5px]"><span className="truncate">{x.name}</span><span className="tabular-nums shrink-0" style={{color:SUB}}>{p.done}/{p.total} · {p.pct}%</span></div><div className="mt-1"><Bar pct={p.pct}/></div></div>;})}</div>}
+    {A.repair>0&&<div className="text-[12px] mt-4 pt-3" style={{borderTop:`1px solid ${LINE}`}}><button onClick={()=>go("ledger")} className="hover:underline">{sl("维修")}：<b className="font-medium tabular-nums">{A.repair}</b></button></div>}
+   </Card>
+  </div>
+  {isSuper&&<Card className="mt-3">{sec(t("bdFeed"),more("logs",t("logs")+" →"))}
+   {feed.length===0?<div className="text-[12.5px] py-4" style={{color:SUB}}>{t("logEmpty")}</div>
+    :<div>{feed.map(x=><div key={x._id} className="flex gap-3 text-[12.5px] py-1.5" style={{borderBottom:`1px solid ${LINE}`}}>
+     <span className="tabular-nums shrink-0 w-[118px]" style={{color:SUB}}>{x.t}</span><span className="shrink-0 w-[80px] truncate">{dn(x.by)}</span>
+     <span className="min-w-0 truncate"><span>{al(x.act)}</span>{x.target?<span style={{color:SUB}}> · {x.target}</span>:""}{x.detail?<span style={{color:SUB}}> · {hx(x.detail)}</span>:""}</span></div>)}</div>}
+  </Card>}
+ </div>;
+}
+
 /* ---------- 批量导入 ---------- */
 function ImportModal({existing,onClose,onImport}){
  const {t,nm}=useL(); const ref=useRef(); const [res,setRes]=useState(null); const [msg,setMsg]=useState(""); const [busy,setBusy]=useState(false); const [done,setDone]=useState(0);
@@ -1245,7 +1427,7 @@ function PermPanel({cfg,me,onClose,onSaved}){
     out.push(x);}
    const removed=(cfg.accounts||[]).filter(a=>!out.some(x=>x.u===normU(a.u)));
    for(const a of removed){try{await DB.collection("logins").doc(normU(a.u)).delete();}catch(e){}}
-   await CFG().set({accounts:out,uids:out.map(x=>x.uid),superUid:cfg.superUid||me},{merge:true});
+   await CFG().set({accounts:out,uids:out.map(x=>x.uid),superUid:cfg.superUid||me},{merge:true});logOp("perm","权限设置",out.length+" 个账号",out.map(x=>x.name+"("+x.u+")"+(x.role==="super"?"":"："+Object.keys(x.perms||{}).filter(k=>x.perms[k]).join("/"))).join("；"));
    onSaved&&onSaved();onClose();}
   catch(e){setErr(e&&e.code==="auth/email-already-in-use"?t("userDup"):t(errKey(e)));}
   setBusy(false);}

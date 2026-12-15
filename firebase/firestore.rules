@@ -19,9 +19,15 @@ service cloud.firestore {
     match /users/{uid} {
       allow read, write: if signedIn() && (request.auth.uid == uid || isSuper());
     }
-    // 资产、照片、盘点等业务数据
+    // 操作日志：只有超级管理员能看；名单上的账号只能以自己的身份追加，任何人都不能修改或删除
+    match /logs/{id} {
+      allow read: if isSuper();
+      allow create: if member() && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if false;
+    }
+    // 资产、照片、盘点、点检等业务数据
     match /{coll}/{doc=**} {
-      allow read, write: if member() && !(coll in ['logins', 'config', 'users']);
+      allow read, write: if member() && !(coll in ['logins', 'config', 'users', 'logs']);
     }
   }
 }
