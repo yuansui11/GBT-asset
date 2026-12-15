@@ -243,6 +243,8 @@ const DICT={
  logDetail:{zh:"对象 / 说明",en:"Target / detail",th:"รายการ / รายละเอียด"},
  logEmpty:{zh:"还没有记录。",en:"No entries yet.",th:"ยังไม่มีบันทึก"},
  logMore:{zh:"加载更多",en:"Load more",th:"โหลดเพิ่ม"},
+ stNoDept:{zh:"未填部门",en:"No department",th:"ไม่ระบุแผนก"},
+ stNoCat:{zh:"未分类",en:"Uncategorized",th:"ไม่มีประเภท"},
 };
 const STLABEL={"在用":{en:"In use",th:"ใช้งาน"},"闲置":{en:"Idle",th:"ว่าง"},"维修":{en:"Repair",th:"ซ่อม"},"报废":{en:"Scrapped",th:"ยกเลิก"},"已出售":{en:"Sold",th:"ขายแล้ว"},"丢失":{en:"Lost",th:"สูญหาย"},"退回":{en:"Returned",th:"คืน"},"编辑":{en:"Edit",th:"แก้ไข"},"照片":{en:"Photo",th:"รูปภาพ"},"划拨":{en:"Transfer",th:"โอน"},"新增":{en:"Added",th:"เพิ่ม"},"恢复":{en:"Restored",th:"กู้คืน"}}
 const HX={"添加照片":{en:"Photo added",th:"เพิ่มรูปภาพ"},"删除照片":{en:"Photo deleted",th:"ลบรูปภาพ"},"恢复为在用":{en:"Restored to in use",th:"กู้คืนเป็นใช้งาน"},"手动新增资产":{en:"Asset added manually",th:"เพิ่มทรัพย์สินด้วยตนเอง"},"批量导入":{en:"Imported from file",th:"นำเข้าจากไฟล์"},"导入时标记为已报废":{en:"Marked scrapped at import",th:"ระบุว่ายกเลิกตั้งแต่นำเข้า"}};
@@ -868,6 +870,7 @@ function StockDetail({st,assets,byId,who,open,onBack}){
  const items=st.items||{}, extra=st.extra||{}, ids=st.ids||[]; const idSet=useMemo(()=>new Set(ids),[st.ids]);
  const isOpen=st.status==="open", canAct=perms.stock&&isOpen;
  const [tab,setTab]=useState("todo"); const [q,setQ]=useState(""); const [scan,setScan]=useState(false); const [ask,setAsk]=useState(null);
+ const [fDept,setFDept]=useState(""); const [fCat,setFCat]=useState(""); // 只用于筛选显示，不改动盘点数据
  const pend=useRef(new Set()); // 已写入但快照还没回来的，防止连续扫同一件重复记录
  const p=stProg(st);
  function mark(id){pend.current.add(id);ref.update(new FP("items",id),{at:nowStr(),by:who});}
@@ -876,15 +879,20 @@ function StockDetail({st,assets,byId,who,open,onBack}){
   if(idSet.has(id)){if(items[id]||pend.current.has(id))return{kind:"warn",msg:t("stAgain"),name:nm(a)};mark(id);return{kind:"ok",msg:t("stOk"),name:nm(a)};}
   if(!extra[id]&&!pend.current.has("x"+id)){pend.current.add("x"+id);ref.update(new FP("extra",id),{at:nowStr(),by:who});}
   return{kind:"warn",msg:t("stOut"),name:nm(a)};}
- const lists=useMemo(()=>{const s=q.trim().toLowerCase();const hit=a=>!s||[a.id,a.cn,a.en,a.th,a.user,a.location,a.dept].join(" ").toLowerCase().includes(s);
+ /* 每个部门 / 分类的已盘与总数，显示在筛选下拉里 */
+ const facets=useMemo(()=>{const D={},C={};ids.forEach(id=>{const a=byId[id];if(!a)return;const dn2=!!items[id];[[D,a.dept||"_"],[C,a.cat||"_"]].forEach(([m,k])=>{m[k]=m[k]||[0,0];m[k][1]++;if(dn2)m[k][0]++;});});
+  const sort=m=>Object.entries(m).sort((x,y)=>y[1][1]-x[1][1]);return{dept:sort(D),cat:sort(C)};},[st,byId]);
+ const filt=!!(fDept||fCat);
+ const fp=useMemo(()=>{if(!filt)return null;let d=0,n=0;ids.forEach(id=>{const a=byId[id];if(!a||(fDept&&(a.dept||"_")!==fDept)||(fCat&&(a.cat||"_")!==fCat))return;n++;if(items[id])d++;});return{done:d,total:n,pct:n?Math.round(d/n*100):0};},[st,byId,fDept,fCat]);
+ const lists=useMemo(()=>{const s=q.trim().toLowerCase();const hit=a=>(!fDept||(a.dept||"_")===fDept)&&(!fCat||(a.cat||"_")===fCat)&&(!s||[a.id,a.cn,a.en,a.th,a.user,a.location,a.dept,a.cat,cl(a.cat||"")].join(" ").toLowerCase().includes(s));
   const todo=ids.filter(id=>!items[id]).map(id=>byId[id]).filter(Boolean).filter(hit);
   const done=ids.filter(id=>items[id]).map(id=>byId[id]).filter(Boolean).filter(hit).sort((x,y)=>(items[y.id].at||"").localeCompare(items[x.id].at||""));
-  const ext=Object.keys(extra).map(id=>byId[id]).filter(Boolean).filter(hit);return{todo,done,extra:ext};},[st,byId,q]);
+  const ext=Object.keys(extra).map(id=>byId[id]).filter(Boolean).filter(hit);return{todo,done,extra:ext};},[st,byId,q,fDept,fCat,cl]);
  function exportSt(){const head=["SAP编号","名称","部门","资产分类","使用人","存放位置","状态","盘点结果","盘点时间","盘点人"];
   const row=(a,res,m)=>[a.id,a.cn||a.en||"",a.dept||"",a.cat||"",a.user||"",a.location||"",a.status||"",res,m?m.at:"",m?m.by:""];
   const rows=[...ids.map(id=>byId[id]).filter(Boolean).map(a=>row(a,items[a.id]?"已盘":"未盘",items[a.id])),...Object.keys(extra).map(id=>byId[id]).filter(Boolean).map(a=>row(a,"范围外",extra[a.id]))];
   saveXlsx([head,...rows],"stocktake","GAMBOL_stocktake_"+st.created+"_"+today()+".xlsx",[15,22,7,12,12,18,8,9,17,12]);}
- const TABS=[["todo",t("stTodo"),lists.todo.length,ids.length-p.done],["done",t("stDone"),lists.done.length,p.done],["extra",t("stExtra"),lists.extra.length,Object.keys(extra).length]];
+ const TABS=[["todo",t("stTodo"),lists.todo.length,filt||q?lists.todo.length:ids.length-p.done],["done",t("stDone"),lists.done.length,filt||q?lists.done.length:p.done],["extra",t("stExtra"),lists.extra.length,filt||q?lists.extra.length:Object.keys(extra).length]];
  const rows=lists[tab];
  return <div className="max-w-[1080px] mx-auto px-6 lg:px-10 py-8">
   <button onClick={onBack} style={{color:SUB}} className="text-[12px] flex items-center gap-1 hover:underline"><span className="rotate-180 inline-block"><Svg n="chev" s={13}/></span>{t("stBack")}</button>
@@ -909,15 +917,23 @@ function StockDetail({st,assets,byId,who,open,onBack}){
    <div className="mt-3"><Bar pct={p.pct}/></div></Card>
   <div className="flex items-center gap-2 flex-wrap mt-4">
    <div className="flex rounded-md overflow-hidden" style={{border:`1px solid ${LINE}`}}>{TABS.map(([k,lb,,n])=><button key={k} onClick={()=>setTab(k)} style={{background:tab===k?AI:"#fff",color:tab===k?"#fff":INK}} className="h-8 px-3 text-[12.5px] tabular-nums">{lb} {n}</button>)}</div>
+   <Select v={fDept} set={setFDept} ph={t("allDept")} opts={facets.dept.map(([k,[d,n]])=>[k,(k==="_"?t("stNoDept"):k)+"  "+d+"/"+n])}/>
+   <Select v={fCat} set={setFCat} ph={t("allCat")} opts={facets.cat.map(([k,[d,n]])=>[k,(k==="_"?t("stNoCat"):cl(k))+"  "+d+"/"+n])}/>
+   {filt&&<button onClick={()=>{setFDept("");setFCat("");}} style={{color:SUB}} className="h-8 px-1 text-[12px] underline underline-offset-2">{t("clear")}</button>}
    <div className="relative ml-auto"><span className="absolute left-2.5 top-1/2 -translate-y-1/2" style={{color:SUB}}><Svg n="search" s={14}/></span><input value={q} onChange={e=>setQ(e.target.value)} placeholder={t("search")} style={{background:"#fff",border:`1px solid ${LINE}`}} className="pl-8 pr-3 h-8 w-[220px] max-w-full rounded-md outline-none focus:border-stone-400 text-[12px]"/></div>
   </div>
+  {fp&&<div className="mt-3 rounded-lg px-4 py-2.5 flex items-center gap-3 flex-wrap text-[12.5px]" style={{background:"#fff",border:`1px solid ${LINE}`}}>
+   <span className="font-medium">{[fDept?(fDept==="_"?t("stNoDept"):fDept):"",fCat?(fCat==="_"?t("stNoCat"):cl(fCat)):""].filter(Boolean).join(" · ")}</span>
+   <span className="tabular-nums" style={{color:SUB}}><b className="font-medium" style={{color:INK}}>{fp.done}</b> / {fp.total} {t("stDone")} · {fp.pct}% · {t("stTodo")} {fp.total-fp.done}</span>
+   <span className="flex-1 min-w-[120px]"><Bar pct={fp.pct}/></span>
+  </div>}
   {tab==="extra"&&<div style={{color:SUB}} className="text-[12px] mt-2">{t("stExtraHint")}</div>}
   <div style={{background:"#fff",border:`1px solid ${LINE}`}} className="rounded-lg overflow-hidden mt-3">
    {rows.length===0&&<div className="px-4 py-12 text-center" style={{color:SUB}}>—</div>}
    {rows.map(a=>{const m=tab==="done"?items[a.id]:(tab==="extra"?extra[a.id]:null);return <div key={a.id} style={{borderBottom:`1px solid ${LINE}`}} className="px-4 py-2.5 flex items-center gap-3">
     <button onClick={()=>open(a.id)} className="min-w-0 flex-1 text-left">
      <div className="flex items-center gap-2"><span className="truncate">{nm(a)}</span><span style={{color:SUB}} className="text-[11px] tabular-nums shrink-0 hidden sm:inline">{a.id}</span></div>
-     <div style={{color:SUB}} className="text-[11px] truncate mt-0.5 flex items-center gap-1.5"><Dept d={a.dept}/>{a.user&&<span className="shrink-0">· {a.user}</span>}{a.location&&<span className="truncate">· {a.location}</span>}</div>
+     <div style={{color:SUB}} className="text-[11px] truncate mt-0.5 flex items-center gap-1.5"><Dept d={a.dept}/>{a.cat&&<span className="shrink-0">· {cl(a.cat)}</span>}{a.user&&<span className="shrink-0">· {a.user}</span>}{a.location&&<span className="truncate">· {a.location}</span>}</div>
     </button>
     {m&&<span style={{color:SUB}} className="text-[11px] text-right shrink-0 leading-tight tabular-nums">{m.at}<br/>{dn(m.by)}</span>}
     {tab==="todo"&&canAct&&<button onClick={()=>mark(String(a.id))} style={{border:`1px solid ${LINE}`}} className="h-8 px-3 rounded-md text-[12px] flex items-center gap-1 shrink-0 hover:bg-stone-50"><Svg n="check" s={13}/>{t("confirm")}</button>}
