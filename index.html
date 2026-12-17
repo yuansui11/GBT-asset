@@ -85,7 +85,7 @@ const DICT={
  aTransfer:{zh:"划拨",en:"Transfer",th:"โอน"}, aDispose:{zh:"报废/去向",en:"Disposal",th:"จำหน่าย"}, aRestore:{zh:"恢复在用",en:"Restore",th:"กู้คืน"}, aLabel:{zh:"标贴",en:"Label",th:"ฉลาก"}, aEdit:{zh:"编辑",en:"Edit",th:"แก้ไข"}, aDone:{zh:"完成",en:"Done",th:"เสร็จ"},
  cancel:{zh:"取消",en:"Cancel",th:"ยกเลิก"}, save:{zh:"保存",en:"Save",th:"บันทึก"}, confirm:{zh:"确认",en:"Confirm",th:"ยืนยัน"}, confirmTransfer:{zh:"确认划拨",en:"Confirm transfer",th:"ยืนยันการโอน"},
  nameZh:{zh:"名称（中文）",en:"Name (中文)",th:"ชื่อ (中文)"}, nameEn:{zh:"名称（英文）",en:"Name (EN)",th:"ชื่อ (EN)"}, nameTh:{zh:"名称（泰文）",en:"Name (ไทย)",th:"ชื่อ (ไทย)"},
- curUser:{zh:"当前使用人",en:"Current user",th:"ผู้ใช้ปัจจุบัน"}, toUser:{zh:"调给（新使用人）",en:"Transfer to (new user)",th:"โอนให้ (ผู้ใช้ใหม่)"}, newLoc:{zh:"新存放位置",en:"New location",th:"สถานที่ใหม่"}, date:{zh:"日期",en:"Date",th:"วันที่"}, reason:{zh:"原因 / 说明",en:"Reason / note",th:"เหตุผล / หมายเหตุ"}, transferReason:{zh:"原因 / 交接说明",en:"Reason / handover",th:"เหตุผล / การส่งมอบ"},
+ curUser:{zh:"当前使用人",en:"Current user",th:"ผู้ใช้ปัจจุบัน"}, curNow:{zh:"当前",en:"Current",th:"ปัจจุบัน"}, toDept:{zh:"调入部门",en:"Transfer to dept",th:"โอนไปแผนก"}, crossDept:{zh:"跨部门",en:"Cross-dept",th:"ข้ามแผนก"}, tfNoChange:{zh:"部门、使用人、管理人、存放位置都没有变化",en:"Nothing changed: department, user, manager and location are the same",th:"ไม่มีการเปลี่ยนแปลง"}, toUser:{zh:"调给（新使用人）",en:"Transfer to (new user)",th:"โอนให้ (ผู้ใช้ใหม่)"}, newLoc:{zh:"新存放位置",en:"New location",th:"สถานที่ใหม่"}, date:{zh:"日期",en:"Date",th:"วันที่"}, reason:{zh:"原因 / 说明",en:"Reason / note",th:"เหตุผล / หมายเหตุ"}, transferReason:{zh:"原因 / 交接说明",en:"Reason / handover",th:"เหตุผล / การส่งมอบ"},
  destination:{zh:"去向",en:"Destination",th:"ปลายทาง"}, transferTitle:{zh:"资产划拨 / 调用",en:"Transfer / reassign",th:"โอน / มอบหมาย"}, disposeTitle:{zh:"资产去向",en:"Asset disposal",th:"การจำหน่ายทรัพย์สิน"},
  transferDetail:{zh:"划拨详情",en:"Transfer detail",th:"รายละเอียดการโอน"}, asset:{zh:"资产",en:"Asset",th:"ทรัพย์สิน"},
  noTransfer:{zh:"还没有划拨记录。在资产档案里点“划拨”即可产生记录。",en:"No transfers yet. Use ‘Transfer’ in an asset profile.",th:"ยังไม่มีการโอน กด ‘โอน’ ในข้อมูลทรัพย์สิน"},
@@ -248,7 +248,7 @@ const DICT={
 };
 const STLABEL={"在用":{en:"In use",th:"ใช้งาน"},"闲置":{en:"Idle",th:"ว่าง"},"维修":{en:"Repair",th:"ซ่อม"},"报废":{en:"Scrapped",th:"ยกเลิก"},"已出售":{en:"Sold",th:"ขายแล้ว"},"丢失":{en:"Lost",th:"สูญหาย"},"退回":{en:"Returned",th:"คืน"},"编辑":{en:"Edit",th:"แก้ไข"},"照片":{en:"Photo",th:"รูปภาพ"},"划拨":{en:"Transfer",th:"โอน"},"新增":{en:"Added",th:"เพิ่ม"},"恢复":{en:"Restored",th:"กู้คืน"}}
 const HX={"添加照片":{en:"Photo added",th:"เพิ่มรูปภาพ"},"删除照片":{en:"Photo deleted",th:"ลบรูปภาพ"},"恢复为在用":{en:"Restored to in use",th:"กู้คืนเป็นใช้งาน"},"手动新增资产":{en:"Asset added manually",th:"เพิ่มทรัพย์สินด้วยตนเอง"},"批量导入":{en:"Imported from file",th:"นำเข้าจากไฟล์"},"导入时标记为已报废":{en:"Marked scrapped at import",th:"ระบุว่ายกเลิกตั้งแต่นำเข้า"}};
-const HF={"序列号":"sn","公贝编号":"gb","旧资产编号":"old","资产分类":"cat","资本化日期":"cap","原值":"val","净值":"net","使用人":"user","管理人":"mgr","存放位置":"loc","备注":"note"};;
+const HF={"部门":"dept","中文名称":"nameZh","英文名称":"nameEn","泰文名称":"nameTh","序列号":"sn","公贝编号":"gb","旧资产编号":"old","资产分类":"cat","资本化日期":"cap","原值":"val","净值":"net","使用人":"user","管理人":"mgr","存放位置":"loc","备注":"note"};;
 const CATLABEL={"电子设备":{en:"Electronics",th:"อิเล็กทรอนิกส์"},"办公设备":{en:"Office furniture",th:"เฟอร์นิเจอร์"},"工器具":{en:"Tools",th:"เครื่องมือ"},"房屋及建筑物":{en:"Buildings",th:"อาคาร"},"运输工具":{en:"Vehicles",th:"ยานพาหนะ"},"机器设备":{en:"Machinery",th:"เครื่องจักร"}};
 
 /* 月度点检清单（办公楼 / 食堂 / 厂区），来自原“月度点检系统” */
@@ -459,7 +459,7 @@ function App(){
   {cur&&<Drawer {...{cur,who,cats,uploading:upN>0,photos:photos[cur.id]||[],edit,setEdit,patch,addPhotoFiles,delPhotoIdx,openCamera:setCamFor,close:()=>setSel(null),transfer:()=>setModal("transfer"),dispose:()=>setModal("dispose"),print:()=>setPrintA(cur)}}/>}
   {modal==="import"&&<ImportModal existing={new Set(assets.map(a=>String(a.id)))} onClose={()=>setModal(null)} onImport={async list=>{logOp("asset","批量导入",list.length+" 项","");for(let i=0;i<list.length;i+=400){const b=DB.batch();list.slice(i,i+400).forEach(a=>b.set(DB.collection("assets").doc(String(a.id)),{...a,add:true,hist:[{d:today(),t:"新增",x:"批量导入",by:who}]}));await b.commit();}}}/>}
   {modal==="add"&&<AddModal depts={depts} cats={cats} onClose={()=>setModal(null)} onSave={a=>{logOp("asset","新增",a.id+" "+(a.cn||a.en||""),"手动新增资产");DB.collection("assets").doc(String(a.id)).set({...a,add:true,hist:[{d:today(),t:"新增",x:"手动新增资产",by:who}]});setModal(null);}}/>}
-  {modal==="transfer"&&cur&&<TransferModal cur={cur} onClose={()=>setModal(null)} onSave={f=>{patch(cur.id,{user:f.user,manager:f.manager,location:f.location},{d:f.date,t:"划拨",x:`${f.from||"—"} → ${f.user||"—"}${f.location?"，"+f.location:""}${f.note?"（"+f.note+"）":""}`,by:who});setModal(null);}}/>}
+  {modal==="transfer"&&cur&&<TransferModal cur={cur} onClose={()=>setModal(null)} depts={depts} onSave={f=>{const ch=[["dept","部门"],["user","使用人"],["manager","管理人"],["location","存放位置"]].filter(([k])=>(f[k]||"")!==(cur[k]||"")).map(([k,lb])=>lb+" "+(cur[k]||"—")+"→"+(f[k]||"—"));patch(cur.id,{dept:f.dept,user:f.user,manager:f.manager,location:f.location},{d:f.date,t:"划拨",x:ch.join("；")+(f.note?"（"+f.note+"）":""),by:who});setModal(null);}}/>}
   {modal==="dispose"&&cur&&<DisposeModal onClose={()=>setModal(null)} onSave={f=>{patch(cur.id,{status:f.status,disp:f.status},{d:f.date,t:f.status,x:f.reason||f.status,by:who});setModal(null);}}/>}
   {printA&&<PrintLabel a={printA} onDone={()=>setPrintA(null)}/>}
   {printBatch&&<BatchPrint list={printBatch} onDone={()=>setPrintBatch(null)}/>}
@@ -562,14 +562,14 @@ function Sub({a}){const {lang}=useL();const second= lang==="zh"?(a.en||a.th):a.c
 
 /* ---------- 划拨记录 ---------- */
 function Transfers({assets,open}){
- const {t,nm}=useL();
+ const {t,nm,hx}=useL();
  const rows=useMemo(()=>assets.flatMap(a=>(a.hist||[]).filter(h=>h.t==="划拨").map(h=>({...h,id:a.id,a}))).sort((x,y)=>(y.d||"").localeCompare(x.d||"")),[assets]);
  return <div className="max-w-[1080px] mx-auto px-6 lg:px-10 py-8"><H title={t("transfer")} en="Transfers"/>
   <div style={{background:"#fff",border:`1px solid ${LINE}`}} className="rounded-lg overflow-hidden mt-5">
    {rows.length===0&&<div className="px-4 py-16 text-center" style={{color:SUB}}>{t("noTransfer")}</div>}
    {rows.map((h,i)=><button key={i} onClick={()=>open(h.id)} style={{borderBottom:`1px solid ${LINE}`}} className="w-full text-left px-4 py-3 flex items-start gap-3 hover:bg-stone-50">
     <span style={{color:SUB}} className="text-[11px] tabular-nums shrink-0 w-[70px]">{h.d}</span>
-    <div className="min-w-0 flex-1"><div className="truncate">{nm(h.a)}</div><div className="truncate text-[12px] mt-0.5" style={{color:"#5C594F"}}>{h.x}</div></div></button>)}
+    <div className="min-w-0 flex-1"><div className="flex items-center gap-2"><span className="truncate">{nm(h.a)}</span>{/^部门 /.test(h.x||"")&&<span className="px-1.5 py-[2px] rounded text-[10.5px] leading-none shrink-0" style={{background:"#F5EEDF",color:"#94701F"}}>{t("crossDept")}</span>}</div><div className="truncate text-[12px] mt-0.5" style={{color:"#5C594F"}}>{hx(h.x)}</div></div></button>)}
   </div>
  </div>;
 }
@@ -721,14 +721,20 @@ function AddModal({depts,cats,onClose,onSave}){const{t,cl}=useL();const[f,setF]=
   <Row label={t("user")}><input value={f.user} onChange={e=>set("user",e.target.value)} style={inp} className={I}/></Row>
   <div className="col-span-2"><Row label={t("loc")}><input value={f.location} onChange={e=>set("location",e.target.value)} style={inp} className={I}/></Row></div>
  </div><div className="flex justify-end gap-2 mt-2"><button onClick={onClose} style={{border:`1px solid ${LINE}`}} className="h-9 px-4 rounded-md text-[13px]">{t("cancel")}</button><button disabled={!f.id||!f.cn} onClick={()=>onSave({...f,val:Number(f.val)||0,net:Number(f.val)||0,gb:"",old:"",photos:[],status:"在用"})} style={{background:f.id&&f.cn?AI:"#C9C6BE"}} className="h-9 px-4 rounded-md text-white text-[13px]">{t("save")}</button></div></Shell>;}
-function TransferModal({cur,onClose,onSave}){const{t}=useL();const[f,setF]=useState({user:cur.user||"",manager:cur.manager||"",location:cur.location||"",note:"",date:today()});const set=(k,v)=>setF(p=>({...p,[k]:v}));
- return <Shell title={t("transferTitle")} onClose={onClose}><div style={{color:SUB}} className="text-[12px] mb-3">{t("curUser")}：{cur.user||"—"}</div>
+function TransferModal({cur,depts,onClose,onSave}){const{t}=useL();const[f,setF]=useState({dept:cur.dept||"",user:cur.user||"",manager:cur.manager||"",location:cur.location||"",note:"",date:today()});const set=(k,v)=>setF(p=>({...p,[k]:v}));
+ const tr=v=>String(v||"").trim(); const g={...f,user:tr(f.user),manager:tr(f.manager),location:tr(f.location),note:tr(f.note)};
+ const changed=["dept","user","manager","location"].some(k=>(g[k]||"")!==(cur[k]||"")); const cross=g.dept!==(cur.dept||"");
+ const dl=[...new Set([...(depts||[]),cur.dept].filter(Boolean))];
+ return <Shell title={t("transferTitle")} onClose={onClose}>
+  <div style={{background:"#F6F5F0",color:SUB}} className="rounded-md px-3 py-2 text-[12px] mb-3 flex items-center gap-x-3 gap-y-1 flex-wrap"><span>{t("curNow")}：</span><Dept d={cur.dept}/><span>{t("user")} {cur.user||"—"}</span><span>{t("loc")} {cur.location||"—"}</span></div>
+  <Row label={<span className="flex items-center gap-1.5">{t("toDept")}{cross&&<span className="px-1.5 py-[2px] rounded text-[10.5px] leading-none" style={{background:"#F5EEDF",color:"#94701F"}}>{t("crossDept")} {cur.dept||"—"} → {g.dept}</span>}</span>}><select value={f.dept} onChange={e=>set("dept",e.target.value)} style={inp} className={I}>{dl.map(d=><option key={d} value={d}>{d}</option>)}</select></Row>
   <Row label={t("toUser")}><input value={f.user} onChange={e=>set("user",e.target.value)} style={inp} className={I}/></Row>
   <Row label={t("mgr")}><input value={f.manager} onChange={e=>set("manager",e.target.value)} style={inp} className={I}/></Row>
   <Row label={t("newLoc")}><input value={f.location} onChange={e=>set("location",e.target.value)} style={inp} className={I}/></Row>
   <Row label={t("date")}><input type="date" value={f.date} onChange={e=>set("date",e.target.value)} style={inp} className={I}/></Row>
   <Row label={t("note")}><input value={f.note} onChange={e=>set("note",e.target.value)} placeholder={t("transferReason")} style={inp} className={I}/></Row>
-  <div className="flex justify-end gap-2 mt-1"><button onClick={onClose} style={{border:`1px solid ${LINE}`}} className="h-9 px-4 rounded-md text-[13px]">{t("cancel")}</button><button onClick={()=>onSave({...f,from:cur.user})} style={{background:AI}} className="h-9 px-4 rounded-md text-white text-[13px]">{t("confirmTransfer")}</button></div></Shell>;}
+  {!changed&&<div style={{color:SUB}} className="text-[11.5px] -mt-1 mb-1">{t("tfNoChange")}</div>}
+  <div className="flex justify-end gap-2 mt-1"><button onClick={onClose} style={{border:`1px solid ${LINE}`}} className="h-9 px-4 rounded-md text-[13px]">{t("cancel")}</button><button disabled={!changed} onClick={()=>onSave(g)} style={{background:changed?AI:"#C9C6BE"}} className="h-9 px-4 rounded-md text-white text-[13px]">{t("confirmTransfer")}</button></div></Shell>;}
 function DisposeModal({onClose,onSave}){const{t,sl}=useL();const[f,setF]=useState({status:"报废",reason:"",date:today()});const set=(k,v)=>setF(p=>({...p,[k]:v}));
  return <Shell title={t("disposeTitle")} onClose={onClose}><Row label={t("destination")}><div className="flex gap-1.5 flex-wrap">{DISPOSE.map(d=><button key={d} onClick={()=>set("status",d)} style={{border:`1px solid ${f.status===d?AI:LINE}`,background:f.status===d?AI:"#fff",color:f.status===d?"#fff":INK}} className="h-8 px-3 rounded-md text-[12.5px]">{sl(d)}</button>)}</div></Row>
   <Row label={t("reason")}><input value={f.reason} onChange={e=>set("reason",e.target.value)} style={inp} className={I}/></Row>
