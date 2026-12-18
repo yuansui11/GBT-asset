@@ -138,6 +138,12 @@ const DICT={
  stCloseAsk:{zh:"结束后不能再扫码，未盘的资产会留在“未盘”列表里。确定结束？",en:"Scanning stops once closed. Uncounted assets stay in the list. Close now?",th:"ปิดแล้วจะสแกนไม่ได้ รายการที่ยังไม่นับจะยังอยู่ ปิดเลยไหม?"}, stDelAsk:{zh:"删除后盘点记录无法恢复。确定删除？",en:"This stocktake will be deleted for good. Delete?",th:"ลบแล้วกู้คืนไม่ได้ ลบเลยไหม?"},
  stErrLoad:{zh:"暂时读不到盘点数据，系统会自动重试。如果一直这样，请刷新页面或联系超级管理员。",en:"Can’t load stocktakes right now. Retrying automatically. If this persists, refresh the page or contact the super admin.",th:"โหลดข้อมูลตรวจนับไม่ได้ กำลังลองใหม่อัตโนมัติ หากยังเป็นอยู่ให้รีเฟรชหรือติดต่อผู้ดูแล"},
  stOk:{zh:"已盘点",en:"Counted",th:"นับแล้ว"}, stAgain:{zh:"这件已经盘过了",en:"Already counted",th:"นับไปแล้ว"}, stOut:{zh:"不在本次范围，已记入“范围外”",en:"Out of scope, logged",th:"นอกขอบเขต บันทึกแล้ว"}, stBy:{zh:"盘点人",en:"Counted by",th:"ผู้นับ"}, stAt:{zh:"盘点时间",en:"Counted at",th:"เวลาที่นับ"}, stResult:{zh:"盘点结果",en:"Result",th:"ผลการนับ"},
+ stRpt:{zh:"盘点报告",en:"Report (PDF)",th:"รายงาน (PDF)"}, stRptTitle:{zh:"资产盘点报告",en:"Asset Stocktake Report",th:"รายงานการตรวจนับทรัพย์สิน"}, stRptAll:{zh:"全部",en:"All",th:"ทั้งหมด"}, stRptPh:{zh:"附资产照片",en:"Include asset photos",th:"แนบรูปทรัพย์สิน"},
+ stRptSum:{zh:"共 {n} 项 · {p} 页",en:"{n} items · {p} pages",th:"{n} รายการ · {p} หน้า"}, stRptLoad:{zh:"正在加载照片 {n}/{m}",en:"Loading photos {n}/{m}",th:"กำลังโหลดรูป {n}/{m}"},
+ stRptHint:{zh:"每页 10 项，A4 纵向。点“打印 / 存 PDF”，打印机选“另存为 PDF”即可导出。",en:"10 items per A4 page. Click Print and choose “Save as PDF”.",th:"หน้าละ 10 รายการ (A4) กดพิมพ์แล้วเลือก “บันทึกเป็น PDF”"},
+ stRptPrint:{zh:"打印 / 存 PDF",en:"Print / PDF",th:"พิมพ์ / PDF"}, stRptStart:{zh:"开始日期",en:"Started",th:"วันที่เริ่ม"}, stRptEnd:{zh:"结束",en:"Closed",th:"ปิด"}, stRptNoPh:{zh:"无照片",en:"No photo",th:"ไม่มีรูป"},
+ stRptSignC:{zh:"盘点人签字",en:"Counted by",th:"ผู้ตรวจนับ"}, stRptSignR:{zh:"复核人签字",en:"Reviewed by",th:"ผู้ตรวจทาน"}, stRptDate:{zh:"日期",en:"Date",th:"วันที่"},
+ stRptPrinted:{zh:"打印时间",en:"Printed",th:"พิมพ์เมื่อ"}, stRptPage:{zh:"第 {n} / {m} 页",en:"Page {n} / {m}",th:"หน้า {n} / {m}"},
 /* 月度点检 */
  inspect:{zh:"点检",en:"Inspection",th:"ตรวจสอบ"},
  inOverview:{zh:"概览",en:"Overview",th:"ภาพรวม"},
@@ -873,12 +879,86 @@ function NewStock({assets,depts,cats,who,onClose,onCreated}){
   <div className="flex justify-end gap-2 mt-4"><button onClick={onClose} style={{border:`1px solid ${LINE}`}} className="h-9 px-4 rounded-md text-[13px]">{t("cancel")}</button><button disabled={busy||!ids.length} onClick={go} style={{background:busy||!ids.length?"#C9C6BE":AI}} className="h-9 px-4 rounded-md text-white text-[13px]">{busy?t("saving"):t("stStart")}</button></div>
  </Shell>;
 }
+/* ---------- 盘点报告（A4 打印 / 另存 PDF） ----------
+   每页 10 件资产，附资产照片（photos/{id}.list 的第一张）。用浏览器打印，选“另存为 PDF”即可导出。
+   报告跟随盘点详情页当前的筛选和搜索；照片按需读取，读完才允许打印，避免 PDF 里缺图。 */
+const RPT_N=10;
+function StockReport({st,lists,items,extra,onClose}){
+ const {t,nm,cl,dn}=useL();
+ const [which,setWhich]=useState(""); const [ph,setPh]=useState(true);
+ const [urls,setUrls]=useState({}); const [ready,setReady]=useState({}); const asked=useRef(new Set());
+ const rows=useMemo(()=>{const R=[];
+  if(!which||which==="done")lists.done.forEach(a=>R.push({a,res:"done",m:items[a.id]}));
+  if(!which||which==="todo")lists.todo.forEach(a=>R.push({a,res:"todo",m:null}));
+  if(!which||which==="extra")lists.extra.forEach(a=>R.push({a,res:"extra",m:extra[a.id]}));return R;},[which,lists,items,extra]);
+ /* 读照片地址：最多 6 个并发 */
+ useEffect(()=>{if(!ph)return;let stop=false;const q=rows.map(r=>String(r.a.id)).filter(id=>!asked.current.has(id));q.forEach(id=>asked.current.add(id));
+  const work=async()=>{while(!stop&&q.length){const id=q.shift();let u="";try{const d=await DB.collection("photos").doc(id).get();const l=d.exists?((d.data()||{}).list||[]):[];u=l.find(Boolean)||"";}catch(e){}
+   setUrls(p=>({...p,[id]:u}));if(!u)setReady(p=>({...p,[id]:true}));}};
+  for(let i=0;i<6;i++)work();return()=>{stop=true;q.forEach(id=>asked.current.delete(id));};},[rows,ph]);
+ useEffect(()=>{const h=e=>{if(e.key==="Escape")onClose();};window.addEventListener("keydown",h);return()=>window.removeEventListener("keydown",h);},[]);
+ const need=ph?rows.filter(r=>!ready[String(r.a.id)]).length:0; const busy=need>0;
+ const pages=[];for(let i=0;i<rows.length;i+=RPT_N)pages.push(rows.slice(i,i+RPT_N));if(!pages.length)pages.push([]);
+ const p=stProg(st); const nX=Object.keys(extra).length; const printed=nowStr();
+ const RES={done:[t("stDone"),"#2E5E3E"],todo:[t("stTodo"),"#9A3B30"],extra:[t("stExtra"),"#8A6516"]};
+ const scope=(st.dept||t("allDept"))+" · "+(st.cat?cl(st.cat):t("allCat"));
+ const th={border:"1px solid #000",padding:"1mm 1.5mm",fontWeight:500,textAlign:"left",background:"#F2F1EC"}, td={border:"1px solid #000",padding:"1mm 1.5mm",verticalAlign:"middle"};
+ const sub={color:"#555"};
+ return ReactDOM.createPortal(<div className="srpt-wrap">
+  <style>{`.srpt-wrap{position:fixed;inset:0;z-index:80;overflow:auto;background:rgba(35,34,30,.55);padding:64px 0 24px}
+   .srpt-page{width:210mm;height:296mm;margin:0 auto 8mm;padding:10mm 10mm 9mm;box-sizing:border-box;background:#fff;color:#000;overflow:hidden;display:flex;flex-direction:column;font-size:9pt;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+   .srpt-page table{width:100%;border-collapse:collapse;table-layout:fixed}
+   .srpt-page td div{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-all}
+   @media print{@page{size:A4 portrait;margin:0}html,body{background:#fff!important}body>*:not(.srpt-wrap){display:none!important}
+    .srpt-wrap{position:static;overflow:visible;background:none;padding:0}.srpt-page{margin:0;box-shadow:none;break-after:page;page-break-after:always}.srpt-page:last-child{break-after:auto;page-break-after:auto}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}`}</style>
+  <div className="no-print fixed top-0 left-0 right-0 z-[81] bg-white flex items-center gap-2 flex-wrap px-4 py-2.5 text-[12.5px]" style={{borderBottom:`1px solid ${LINE}`}}>
+   <b className="font-medium text-[13.5px] mr-1">{t("stRpt")}</b>
+   <Select v={which} set={setWhich} ph={t("stRptAll")+" "+(lists.done.length+lists.todo.length+lists.extra.length)} opts={[["done",t("stDone")+" "+lists.done.length],["todo",t("stTodo")+" "+lists.todo.length],["extra",t("stExtra")+" "+lists.extra.length]]}/>
+   <label className="flex items-center gap-1.5"><input type="checkbox" checked={ph} onChange={e=>setPh(e.target.checked)}/>{t("stRptPh")}</label>
+   <span style={{color:SUB}} className="tabular-nums">{tfm(t("stRptSum"),{n:rows.length,p:pages.length})}{busy?" · "+tfm(t("stRptLoad"),{n:rows.length-need,m:rows.length}):""}</span>
+   <span style={{color:SUB}} className="hidden lg:inline">{t("stRptHint")}</span>
+   <div className="ml-auto flex gap-2">
+    <button disabled={busy||!rows.length} onClick={()=>window.print()} style={{background:busy||!rows.length?"#C9C6BE":AI}} className="h-9 px-4 rounded-md text-white flex items-center gap-1.5"><Svg n="printer" s={14}/>{busy?t("loading"):t("stRptPrint")}</button>
+    <button onClick={onClose} style={{border:`1px solid ${LINE}`}} className="h-9 px-4 rounded-md">{t("close")}</button></div>
+  </div>
+  {pages.map((pg,pi)=><div key={pi} className="srpt-page">
+   <div style={{display:"flex",alignItems:"flex-end",justifyContent:"space-between",borderBottom:"1.5px solid #000",paddingBottom:"2mm"}}>
+    <div><div style={{fontSize:"15pt",fontWeight:500,letterSpacing:".05em"}}>{t("stRptTitle")}</div><div style={{fontSize:"10pt",marginTop:"1mm"}}>{st.name}</div></div>
+    <div style={{textAlign:"right",fontSize:"8.5pt",lineHeight:1.5}}><div>{t("stScope")}：{scope}</div><div>{t("stRptStart")}：{st.created}{st.status!=="open"&&st.closedAt?" · "+t("stRptEnd")+"："+st.closedAt.slice(0,10):""}</div>
+     <div className="tabular-nums">{t("stDone")} {p.done} / {p.total} · {t("stTodo")} {p.total-p.done}{nX?" · "+t("stExtra")+" "+nX:""}</div></div>
+   </div>
+   <table style={{marginTop:"3mm"}}>
+    <colgroup><col style={{width:"8mm"}}/>{ph&&<col style={{width:"30mm"}}/>}<col/><col style={{width:"30mm"}}/><col style={{width:"34mm"}}/><col style={{width:"15mm"}}/><col style={{width:"29mm"}}/></colgroup>
+    <thead><tr style={{fontSize:"7.5pt"}}><th style={{...th,textAlign:"center"}}>#</th>{ph&&<th style={th}>{t("assetPhoto")}</th>}<th style={th}>{t("no")} / {t("name")}</th><th style={th}>{t("dept")} / {t("cat")}</th><th style={th}>{t("user")} / {t("loc")}</th><th style={th}>{t("stResult")}</th><th style={th}>{t("stAt")} / {t("stBy")}</th></tr></thead>
+    <tbody>{Array.from({length:RPT_N}).map((_,i)=>{const r=pg[i];const h=ph?"23mm":"21mm";if(!r)return <tr key={i} style={{height:h}}>{Array.from({length:ph?7:6}).map((_,j)=><td key={j} style={td}/>)}</tr>;
+     const a=r.a,id=String(a.id),u=urls[id],[rl,rc]=RES[r.res];
+     return <tr key={id} style={{height:h}}>
+      <td style={{...td,textAlign:"center"}} className="tabular-nums">{pi*RPT_N+i+1}</td>
+      {ph&&<td style={{...td,padding:"0.8mm",textAlign:"center"}}>{u?<img src={u} onLoad={()=>setReady(x=>({...x,[id]:true}))} onError={()=>setReady(x=>({...x,[id]:true}))} style={{width:"28mm",height:"20.5mm",objectFit:"cover",display:"block",margin:"0 auto"}}/>
+       :<span style={{color:"#999",fontSize:"7.5pt"}}>{u===""?t("stRptNoPh"):"…"}</span>}</td>}
+      <td style={td}><div className="tabular-nums" style={{fontSize:"8pt",...sub}}>{a.id}</div><div style={{fontWeight:500}}>{nm(a)}</div></td>
+      <td style={td}><div>{a.dept||"—"}</div><div style={sub}>{a.cat?cl(a.cat):"—"}</div></td>
+      <td style={td}><div>{a.user||"—"}</div><div style={sub}>{a.location||"—"}</div></td>
+      <td style={{...td,color:rc,fontWeight:500}}>{rl}</td>
+      <td style={{...td,fontSize:"8pt"}} className="tabular-nums"><div style={{whiteSpace:"nowrap"}}>{r.m?r.m.at:""}</div><div style={sub}>{r.m?dn(r.m.by):""}</div></td>
+     </tr>;})}</tbody>
+   </table>
+   <div style={{marginTop:"auto",display:"flex",justifyContent:"space-between",alignItems:"flex-end",fontSize:"9pt",paddingTop:"3mm"}}>
+    <span>{t("stRptSignC")}：<span style={{display:"inline-block",width:"34mm",borderBottom:"1px solid #000"}}/></span>
+    <span>{t("stRptSignR")}：<span style={{display:"inline-block",width:"34mm",borderBottom:"1px solid #000"}}/></span>
+    <span>{t("stRptDate")}：<span style={{display:"inline-block",width:"26mm",borderBottom:"1px solid #000"}}/></span>
+   </div>
+   <div style={{display:"flex",justifyContent:"space-between",fontSize:"7.5pt",color:"#666",marginTop:"2.5mm"}} className="tabular-nums"><span>{t("stRptPrinted")}：{printed}</span><span>{tfm(t("stRptPage"),{n:pi+1,m:pages.length})}</span></div>
+  </div>)}
+ </div>,document.body);
+}
 function StockDetail({st,assets,byId,who,open,onBack}){
  const {t,nm,cl,dn,perms,isSuper}=useL();
  const ref=DB.collection("stocktakes").doc(st._id); const FP=firebase.firestore.FieldPath, FV=firebase.firestore.FieldValue;
  const items=st.items||{}, extra=st.extra||{}, ids=st.ids||[]; const idSet=useMemo(()=>new Set(ids),[st.ids]);
  const isOpen=st.status==="open", canAct=perms.stock&&isOpen;
- const [tab,setTab]=useState("todo"); const [q,setQ]=useState(""); const [scan,setScan]=useState(false); const [ask,setAsk]=useState(null);
+ const [tab,setTab]=useState("todo"); const [q,setQ]=useState(""); const [scan,setScan]=useState(false); const [ask,setAsk]=useState(null); const [rpt,setRpt]=useState(false);
  const [fDept,setFDept]=useState(""); const [fCat,setFCat]=useState(""); // 只用于筛选显示，不改动盘点数据
  const [more,setMore]=useState(false); const [capF,setCapF]=useState(""); const [capT,setCapT]=useState(""); const [vMin,setVMin]=useState(""); const [vMax,setVMax]=useState(""); const [fUser,setFUser]=useState(""); const [sort,setSort]=useState("");
  const pend=useRef(new Set()); // 已写入但快照还没回来的，防止连续扫同一件重复记录
@@ -924,6 +1004,7 @@ function StockDetail({st,assets,byId,who,open,onBack}){
    <div className="flex gap-2 flex-wrap">
     {canAct&&<button onClick={()=>setScan(true)} style={{background:AI}} className="h-9 px-4 rounded-md text-white flex items-center gap-1.5 text-[13px] hover:opacity-90"><Svg n="qr" s={15}/>{t("stScan")}</button>}
     <button onClick={exportSt} style={{border:`1px solid ${LINE}`,background:"#fff"}} className="h-9 px-3 rounded-md flex items-center gap-1.5 text-[12.5px] hover:bg-stone-50"><Svg n="download" s={14}/>{t("exp")}</button>
+    <button onClick={()=>setRpt(true)} style={{border:`1px solid ${LINE}`,background:"#fff"}} className="h-9 px-3 rounded-md flex items-center gap-1.5 text-[12.5px] hover:bg-stone-50"><Svg n="printer" s={14}/>{t("stRpt")}</button>
     {perms.stock&&isOpen&&<button onClick={()=>setAsk("close")} style={{border:`1px solid ${LINE}`,background:"#fff"}} className="h-9 px-3 rounded-md text-[12.5px] hover:bg-stone-50">{t("stClose")}</button>}
     {isSuper&&!isOpen&&<button onClick={()=>{ref.update({status:"open"});logOp("stock","重新打开盘点",st.name,"");}} style={{border:`1px solid ${LINE}`,background:"#fff"}} className="h-9 px-3 rounded-md text-[12.5px] hover:bg-stone-50">{t("stReopen")}</button>}
     {isSuper&&<button onClick={()=>setAsk("del")} style={{border:`1px solid ${LINE}`,background:"#fff",color:"#B04A3F"}} className="h-9 px-3 rounded-md text-[12.5px] hover:bg-stone-50">{t("del")}</button>}
@@ -969,6 +1050,7 @@ function StockDetail({st,assets,byId,who,open,onBack}){
     {tab==="done"&&canAct&&<button onClick={()=>undo(String(a.id))} style={{color:SUB}} className="h-8 px-2 text-[12px] underline underline-offset-2 shrink-0">{t("stUndo")}</button>}
    </div>;})}
   </div>
+  {rpt&&<StockReport st={st} lists={lists} items={items} extra={extra} onClose={()=>setRpt(false)}/>}
   {scan&&<Scanner title={t("stScan")+" · "+st.name} onCode={onCode} onClose={()=>setScan(false)} footer={<span className="tabular-nums"><b className="font-medium">{p.done}</b> / {p.total} {t("stDone")}</span>}/>}
  </div>;
 }
